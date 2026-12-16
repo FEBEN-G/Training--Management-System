@@ -29,10 +29,10 @@ export function TopBrand({ sub, href }: { sub?: string; href: string; mark?: boo
 export function SplitPage({ headline, children }: { headline: string; children: React.ReactNode }) {
   return (
     <div className="mx-auto grid w-full max-w-[1200px] gap-8 px-4 py-6 md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-14 md:px-8 md:py-14">
-      <aside className="relative hidden h-fit min-h-[360px] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#4c77bb] to-[#16294d] p-7 text-[#fff] shadow-lift md:flex">
+      <aside className="relative hidden h-fit min-h-[360px] flex-col overflow-hidden rounded-2xl bg-gradient-to-br from-[#0a6cd6] to-[#0b2f5e] p-7 text-[#fff] shadow-lift md:flex">
         <div className="flex justify-center rounded-xl bg-[#fff] p-5">{/* eslint-disable-next-line @next/next/no-img-element */}
 <img src="/dbh-logo.png" alt="DBH Training and Research Development PLC" width={220} height={180} className="h-auto w-[200px]" /></div>
-        <p className="mt-7 text-[26px] font-extrabold leading-9">{headline}</p>
+        <p className="mt-7 text-[22px] font-extrabold leading-9">{headline}</p>
         <ClassroomArt className="mt-5 rounded-xl" />
                 <p className="mt-5 text-[13px] font-bold"><Tx>{"Addis Ababa, Ethiopia"}</Tx></p>
       </aside>

@@ -23,11 +23,11 @@ export default function Duplicates() {
           const pair: User[] = keepId === p.a.id ? [p.a, p.b] : [p.b, p.a];
           return (
             <li key={p.key}>
-              <Card><div className="flex items-start justify-between gap-3"><h2 className="text-base font-bold">{p.score}% match</h2><Badge tone="warn">Duplicate</Badge></div><p className="mt-1 text-ink-variant">{p.reasons.join(' · ')}. Only merge if both records belong to the same person.</p></Card>
+              <Card><div className="flex items-start justify-between gap-3"><h2 className="text-sm font-bold">{p.score}% match</h2><Badge tone="warn">Duplicate</Badge></div><p className="mt-1 text-ink-variant">{p.reasons.join(' · ')}. Only merge if both records belong to the same person.</p></Card>
               <div className="mt-4 grid gap-4 md:grid-cols-2">{pair.map((u, i) => (
                 <Card key={u.id} className={cn(i === 0 && '!border-ink')}>
                   <p className="eyebrow">{i === 0 ? 'Main account' : 'Duplicate'}</p>
-                  <h3 className="mt-3 text-xl font-bold">{u.name}</h3>
+                  <h3 className="mt-3 text-lg font-bold">{u.name}</h3>
                   <p className="num mt-1 border-b border-outline-variant pb-3 text-[13px] text-ink-variant">{code(u.id)}</p>
                   <p className="mt-3 break-all text-ink-variant">{u.email}</p><p className="num mt-1.5 text-ink-variant">{fmtPhone(u.phone)}</p><p className="mt-1.5 text-[13px] text-ink-variant">Joined {fdate(u.createdAt)} · {regCount(u.id)} registration(s)</p>
                   <Button size="sm" className="mt-3" variant={i === 0 ? 'primary' : 'secondary'} aria-pressed={i === 0} onClick={() => setChoice({ ...choice, [p.key]: u.id })}>{i === 0 ? 'Keep as primary' : 'Make primary'}</Button>

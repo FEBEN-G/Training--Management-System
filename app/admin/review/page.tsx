@@ -1,7 +1,7 @@
 'use client';
 import { useUrlState } from '@/lib/url';
 import { useMemo } from 'react';
-import { ArrowUpDown, ClipboardCheck, Clock, Plus, TriangleAlert } from 'lucide-react';
+import { ArrowUpDown, ChevronRight, ClipboardCheck, Clock, Plus } from 'lucide-react';
 import { useApp } from '@/lib/providers';
 import { flagsFor } from '@/lib/logic';
 import { ago, etb, fdate } from '@/lib/format';
@@ -43,11 +43,16 @@ export default function ReviewQueue() {
           cols={[
             { key: 'who', label: 'Applicant', render: r => <div className="flex items-center gap-3"><Avatar name={who(r)} size={36} /><div><p className="font-semibold">{who(r)}{r.type === 'group' ? ` · ${r.participants.length} people` : ''}</p><p className="text-[13px] text-ink-variant">{tt(r)} · {etb(r.amountPaid)}</p></div></div> },
             { key: 'ref', label: 'Reference', render: r => <span className="num text-ink-variant">{r.reference}</span> },
-            { key: 'w', label: 'Submitted', render: r => <div><p className="num text-ink-variant">{fdate(r.submittedAt)}</p>{r.status === 'pending' && waiting(r)}</div> },
-            { key: 's', label: 'Status', render: r => <div className="flex flex-wrap items-center gap-2"><StatusBadge status={r.status} />{flags(r).length > 0 && <Badge tone={flags(r).some(x => x.level === 'error') ? 'bad' : 'warn'}>Flagged</Badge>}</div> },
+            { key: 'w', label: 'Submitted', render: r => <div className="whitespace-nowrap"><p className="num text-ink-variant">{fdate(r.submittedAt)}</p>{r.status === 'pending' && waiting(r)}</div> },
+            { key: 's', label: 'Status', render: r => <div className="flex items-center gap-1.5"><StatusBadge status={r.status} />{flags(r).length > 0 && <Badge tone={flags(r).some(x => x.level === 'error') ? 'bad' : 'warn'}>Flagged</Badge>}</div> },
           ]}
-          card={r => <div><div className="flex items-start justify-between gap-2"><div className="flex min-w-0 items-center gap-3"><Avatar name={who(r)} size={40} /><div className="min-w-0"><p className="truncate font-bold">{who(r)}</p><p className="truncate text-[15px] text-ink-variant">{tt(r)}</p></div></div><StatusBadge status={r.status} /></div>
-            <div className="mt-3 flex items-center justify-between text-[15px]"><span className="num font-semibold">{etb(r.amountPaid)}{r.type === 'group' ? ` · ${r.participants.length} people` : ''}</span><span className="flex items-center gap-2">{flags(r).length > 0 && <Badge tone={flags(r).some(x => x.level === 'error') ? 'bad' : 'warn'}><TriangleAlert className="size-3" />{flags(r).length}</Badge>}{waiting(r)}</span></div></div>} />
+          card={r => <div className="flex h-full flex-col">
+            <div className="flex items-start gap-3"><Avatar name={who(r)} size={40} />
+              <div className="min-w-0 flex-1"><p className="line-clamp-2 font-semibold leading-5">{who(r)}</p><p className="mt-0.5 truncate text-[13px] text-ink-variant">{tt(r)}</p><p className="num mt-1 text-sm font-semibold">{etb(r.amountPaid)}{r.type === 'group' ? ` · ${r.participants.length} people` : ''}</p></div>
+              <ChevronRight aria-hidden className="size-4 shrink-0 text-outline" /></div>
+            <div className="mt-auto pt-3"><div className="flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant pt-3 text-[13px]">
+              <span className="flex items-center gap-1.5"><StatusBadge status={r.status} />{flags(r).length > 0 && <Badge tone={flags(r).some(x => x.level === 'error') ? 'bad' : 'warn'}>Flagged</Badge>}</span>{waiting(r)}</div></div>
+          </div>} />
         <Pager {...p} />
       </div>
     </div>

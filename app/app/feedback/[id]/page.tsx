@@ -23,7 +23,7 @@ export default function Feedback() {
   if (!t || !reg) return <NotFound what="survey" href="/app/registrations" label="My registrations" />;
   const already = data.feedback.some(f => f.trainingId === id && f.userId === me!.id);
   if (done || already) return (
-    <div className="mx-auto max-w-md py-10"><Card className="text-center"><Badge tone="ok">Saved</Badge><h1 className="mt-3 text-2xl font-bold"><Tx>{"Thank you for your feedback."}</Tx></h1><p className="mt-2 text-ink-variant"><Tx>{"It helps us improve the next cohort."}</Tx></p><LinkButton href="/app/certificates" className="mt-5">See my certificates →</LinkButton></Card></div>);
+    <div className="mx-auto max-w-md py-10"><Card className="text-center"><Badge tone="ok">Saved</Badge><h1 className="mt-3 text-xl font-bold"><Tx>{"Thank you for your feedback."}</Tx></h1><p className="mt-2 text-ink-variant"><Tx>{"It helps us improve the next cohort."}</Tx></p><LinkButton href="/app/certificates" className="mt-5">See my certificates →</LinkButton></Card></div>);
   if (!t.surveyOpen) return <div className="mx-auto max-w-lg py-10"><Banner tone="info" title="The survey is not open yet">It opens after the last session.</Banner></div>;
   const rows: [keyof typeof v, string][] = [['rating', 'Overall experience'], ['content', 'Content'], ['trainer', 'Trainer'], ['venue', 'Venue and setup'], ['materials', 'Materials']];
   const submit = () => {
@@ -36,7 +36,7 @@ export default function Feedback() {
       <PageHeader back={{ href: '/app/certificates', label: 'Certificates' }} title="Training feedback" sub="Tell us what worked and what we can improve." />
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
         <Card>
-          <h2 className="text-lg font-bold">{t.title}</h2><p className="mt-1 text-ink-variant"><Tx>{"Your responses help improve the next cohort."}</Tx></p>
+          <h2 className="text-base font-bold">{t.title}</h2><p className="mt-1 text-ink-variant"><Tx>{"Your responses help improve the next cohort."}</Tx></p>
           {err && <div className="mt-3"><Banner tone="bad">{err}</Banner></div>}
           <div className="mt-4 space-y-4">
             {rows.map(([k, l]) => <Field key={k} label={l} required={k === 'rating'}><Scale label={l} value={v[k]} onChange={n => setV({ ...v, [k]: n })} /></Field>)}

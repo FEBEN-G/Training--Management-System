@@ -37,12 +37,12 @@ export default function Dashboard() {
   return (
     <div>
       <div className="mb-6 flex flex-col gap-4 border-b border-outline-variant pb-6 md:flex-row md:items-end md:justify-between">
-        <div className="min-w-0"><h1 className="text-[28px] font-bold leading-9">Hello, {me?.name.split(' ')[0]}</h1>
+        <div className="min-w-0"><h1 className="text-[24px] font-bold leading-9">Hello, {me?.name.split(' ')[0]}</h1>
           <p className="mt-1 text-ink-variant">{pending.length ? `${pending.length} registration${pending.length === 1 ? ' is' : 's are'} waiting for your decision.` : 'Every registration has a decision. Nice work.'}</p></div>
         <div className="flex flex-wrap gap-2"><LinkButton href="/admin/register" variant="secondary" icon={<UserPlus className="size-4" />}>Register someone</LinkButton><LinkButton href="/admin/trainings/new" variant="secondary" icon={<Plus className="size-4" />}>New training</LinkButton><LinkButton href="/admin/review" icon={<ClipboardCheck className="size-4" />}>Review requests</LinkButton></div>
       </div>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <h2 className="text-lg font-bold">Overview</h2>
+        <h2 className="text-base font-bold">Overview</h2>
         <div className="w-40 shrink-0"><Select aria-label="Time range" value={days} onChange={e => setDays(Number(e.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></Select></div>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -54,7 +54,7 @@ export default function Dashboard() {
 
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Card className="min-w-0">
-          <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-bold">Registration trend</h2><p className="eyebrow">■ Applications</p></div>
+          <div className="flex items-center justify-between gap-3"><h2 className="text-base font-bold">Registration trend</h2><p className="eyebrow">■ Applications</p></div>
           <p className="mt-1 text-[13px] text-ink-variant">{weekly ? 'Weekly' : 'Daily'} submissions · last {days} days</p>
           <div className="mt-4 flex h-40 items-end gap-[2px] sm:gap-2" role="img" aria-label={`Submissions over the last ${days} days: ${buckets.map(b => b.value).join(', ')}`}>
             {buckets.map((b, i) => <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
@@ -65,7 +65,7 @@ export default function Dashboard() {
           </div>
         </Card>
         <Card className="min-w-0">
-          <h2 className="text-lg font-bold">Seat allocation</h2>
+          <h2 className="text-base font-bold">Seat allocation</h2>
           <div className="mt-3 space-y-4">{open.slice(0, 3).map(t => { const taken = seatsTaken(data, t.id), pend = seatsPending(data, t.id), fill = Math.round((taken / t.capacity) * 10); return (
             <Link key={t.id} href={`/admin/trainings/${t.id}`} className="group flex gap-3">
               <Cover t={t} className="size-12 shrink-0 rounded-lg" iconSize="size-4" /><div className="min-w-0 flex-1">
@@ -78,7 +78,7 @@ export default function Dashboard() {
       </div>
 
       <Card className="mt-6">
-        <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-lg font-bold">Waiting for review</h2><LinkButton href="/admin/review" variant="secondary" size="sm">View queue</LinkButton></div>
+        <div className="mb-3 flex items-center justify-between gap-3"><h2 className="text-base font-bold">Waiting for review</h2><LinkButton href="/admin/review" variant="secondary" size="sm">View queue</LinkButton></div>
         {pending.length === 0 ? <Empty title="All caught up" sub="No registrations are waiting for review." /> : (<>
           <div className="hidden rounded-lg bg-surface-high px-3.5 py-2.5 md:grid md:grid-cols-[2fr_1.5fr_1.2fr_1fr] md:gap-3"><p className="eyebrow">Applicant</p><p className="eyebrow">Reference</p><p className="eyebrow">Submitted</p><p className="eyebrow">Status</p></div>
           <ul>{pending.slice(0, 5).map(r => { const u = data.users.find(x => x.id === r.userId)!, tr = data.trainings.find(x => x.id === r.trainingId)!; return (
@@ -91,13 +91,13 @@ export default function Dashboard() {
       </Card>
 
       <div className="mt-6 grid gap-4 md:grid-cols-2">
-        <Card><h3 className="mb-4 text-base font-bold">Where trainees come from</h3><HBars items={Object.entries(src).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }))} color="bg-primary" /></Card>
-        <Card><h3 className="mb-4 text-base font-bold">Trainees by region</h3><HBars items={Object.entries(areas).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([label, value]) => ({ label, value }))} color="bg-primary" /></Card>
+        <Card><h3 className="mb-4 text-sm font-bold">Where trainees come from</h3><HBars items={Object.entries(src).sort((a, b) => b[1] - a[1]).map(([label, value]) => ({ label, value }))} color="bg-primary" /></Card>
+        <Card><h3 className="mb-4 text-sm font-bold">Trainees by region</h3><HBars items={Object.entries(areas).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([label, value]) => ({ label, value }))} color="bg-primary" /></Card>
       </div>
 
       <Insights />
 
-      <Card pad={false} className="mt-6"><h2 className="border-b border-outline-variant px-4 py-3 text-base font-bold">Recent decisions</h2><ul className="divide-y divide-outline-variant">{data.audit.slice(0, 4).map(a => <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3"><div className="min-w-0"><p className="truncate font-bold">{a.target}</p><p className="text-[13px] text-ink-variant">{a.action.replace('.', ' ')} · {a.actor}</p></div><span className="shrink-0 text-[13px] text-ink-variant">{fdate(a.time)}</span></li>)}</ul></Card>
+      <Card pad={false} className="mt-6"><h2 className="border-b border-outline-variant px-4 py-3 text-sm font-bold">Recent decisions</h2><ul className="divide-y divide-outline-variant">{data.audit.slice(0, 4).map(a => <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3"><div className="min-w-0"><p className="truncate font-bold">{a.target}</p><p className="text-[13px] text-ink-variant">{a.action.replace('.', ' ')} · {a.actor}</p></div><span className="shrink-0 text-[13px] text-ink-variant">{fdate(a.time)}</span></li>)}</ul></Card>
     </div>
   );
 }
@@ -127,7 +127,7 @@ function Insights() {
   const exportRegs = () => { downloadCsv('registrations.csv', [['Sent', 'Name', 'Email', 'Phone', 'Training', 'Type', 'Participants', 'Status', 'Expected', 'Paid', 'Reference', 'Source'], ...regs.map(r => { const u = data.users.find(x => x.id === r.userId)!; return [fdate(r.submittedAt), r.groupName || u.name, u.email, u.phone, data.trainings.find(t => t.id === r.trainingId)!.title, r.type, r.participants.length || 1, r.status, r.expected, r.amountPaid, r.reference, r.source]; })]); toast('CSV downloaded'); };
   return (
     <>
-      <div className="mt-6 flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold">How things are going</h2><Button size="sm" variant="secondary" icon={<Download className="size-4" />} onClick={exportRegs}>Export registrations</Button></div>
+      <div className="mt-6 flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold">How things are going</h2><Button size="sm" variant="secondary" icon={<Download className="size-4" />} onClick={exportRegs}>Export registrations</Button></div>
       <div className="mt-3 grid grid-cols-2 gap-3 lg:grid-cols-5">
         <Stat label="Approval rate" value={pct(approved, approved + rejected)} sub="Of decided registrations" />
         <Stat label="Review time" value={`${hours} h`} sub="Average wait for a decision" />
@@ -135,9 +135,9 @@ function Insights() {
         <Stat label="Attendance" value={pct(marks.filter(Boolean).length, marks.length)} sub="Present, all sessions" />
         <Stat label="Average score" value={pct(data.grades.reduce((n, g) => n + g.score, 0), gradeMax)} sub="Across assessments" />
       </div>
-      <Card className="mt-4"><h3 className="text-base font-bold">Needs attention</h3>{attention.length === 0 ? <p className="mt-2 text-ink-variant">Nothing needs your attention.</p> : <ul className="mt-2 divide-y divide-outline-variant">{attention.slice(0, 8).map(a => <li key={a.text}><Link href={a.href} className="flex items-center justify-between gap-3 py-2.5 hover:underline"><span className="flex min-w-0 items-center gap-3"><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning-container text-warning"><TriangleAlert aria-hidden className="size-4" /></span>{a.text}</span><span aria-hidden>→</span></Link></li>)}</ul>}</Card>
+      <Card className="mt-4"><h3 className="text-sm font-bold">Needs attention</h3>{attention.length === 0 ? <p className="mt-2 text-ink-variant">Nothing needs your attention.</p> : <ul className="mt-2 divide-y divide-outline-variant">{attention.slice(0, 8).map(a => <li key={a.text}><Link href={a.href} className="flex items-center justify-between gap-3 py-2.5 hover:underline"><span className="flex min-w-0 items-center gap-3"><span className="inline-flex size-8 shrink-0 items-center justify-center rounded-lg bg-warning-container text-warning"><TriangleAlert aria-hidden className="size-4" /></span>{a.text}</span><span aria-hidden>→</span></Link></li>)}</ul>}</Card>
       <div className="mt-4 grid gap-4 md:grid-cols-3">
-        {[['Trainees by gender', count(trainees.map(u => u.gender || 'Not given'))], ['Trainees by age', count(trainees.map(u => age(u.birthDate)))], ['Trainees by education', count(trainees.map(u => u.education || 'Not given'))]].map(([title, items]) => <Card key={title as string}><h3 className="mb-4 text-base font-bold">{title as string}</h3><HBars items={items as { label: string; value: number }[]} /></Card>)}
+        {[['Trainees by gender', count(trainees.map(u => u.gender || 'Not given'))], ['Trainees by age', count(trainees.map(u => age(u.birthDate)))], ['Trainees by education', count(trainees.map(u => u.education || 'Not given'))]].map(([title, items]) => <Card key={title as string}><h3 className="mb-4 text-sm font-bold">{title as string}</h3><HBars items={items as { label: string; value: number }[]} /></Card>)}
       </div>
     </>
   );

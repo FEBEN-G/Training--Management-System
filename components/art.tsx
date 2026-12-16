@@ -13,7 +13,7 @@ const ICONS: [RegExp, LucideIcon][] = [
 ];
 export const categoryIcon = (name = '') => ICONS.find(([re]) => re.test(name))?.[1] ?? GraduationCap;
 
-const SHADES = ['from-[#4c77bb] to-[#2b4a80]', 'from-[#3f6fbd] to-[#16294d]', 'from-[#5b8bd0] to-[#335a99]', 'from-[#2f5597] to-[#4c77bb]'];
+const SHADES = ['from-[#0a6cd6] to-[#0a4f9e]', 'from-[#1479e0] to-[#0b2f5e]', 'from-[#3b93ee] to-[#0a5bb8]', 'from-[#0a4f9e] to-[#0a6cd6]'];
 
 /** A training's cover: the photo an admin uploaded, or drawn art for its category. */
 export function Cover({ t, className, iconSize = 'size-12' }: { t: Training; className?: string; iconSize?: string }) {
@@ -47,28 +47,28 @@ export function ClassroomArt({ className }: { className?: string }) {
   );
   return (
     <svg viewBox="0 0 520 380" role="img" aria-label="Illustration of a trainer presenting to three participants" className={cn('h-auto w-full', className)}>
-      <rect x="20" y="20" width="480" height="300" rx="28" fill="#e8f0fb" />
-      <circle cx="455" cy="62" r="46" fill="#d3e1f6" /><circle cx="60" cy="270" r="30" fill="#d3e1f6" />
+      <rect x="20" y="20" width="480" height="300" rx="28" fill="#eaf3fe" />
+      <circle cx="455" cy="62" r="46" fill="#d3e6fd" /><circle cx="60" cy="270" r="30" fill="#d3e6fd" />
       {/* screen */}
-      <rect x="70" y="52" width="270" height="170" rx="14" fill="#fff" stroke="#4c77bb" strokeWidth="4" />
-      <rect x="90" y="72" width="110" height="9" rx="4" fill="#16294d" /><rect x="90" y="90" width="76" height="7" rx="3" fill="#b9c9e6" />
-      {[[96, 46], [130, 70], [164, 58], [198, 96]].map(([x, h]) => <rect key={x} className="art-bar" x={x} y={204 - h} width="22" height={h} rx="5" fill="#4c77bb" />)}
-      <circle cx="279" cy="157" r="36" fill="none" stroke="#d3e1f6" strokeWidth="16" /><path d="M279 121a36 36 0 0 1 31 54" fill="none" stroke="#4c77bb" strokeWidth="16" strokeLinecap="round" />
+      <rect x="70" y="52" width="270" height="170" rx="14" fill="#fff" stroke="#0a6cd6" strokeWidth="4" />
+      <rect x="90" y="72" width="110" height="9" rx="4" fill="#0b2f5e" /><rect x="90" y="90" width="76" height="7" rx="3" fill="#bcd8fa" />
+      {[[96, 46], [130, 70], [164, 58], [198, 96]].map(([x, h]) => <rect key={x} className="art-bar" x={x} y={204 - h} width="22" height={h} rx="5" fill="#0a6cd6" />)}
+      <circle cx="279" cy="157" r="36" fill="none" stroke="#d3e6fd" strokeWidth="16" /><path d="M279 121a36 36 0 0 1 31 54" fill="none" stroke="#0a6cd6" strokeWidth="16" strokeLinecap="round" />
       {/* trainer */}
       <g transform="translate(400 118)">
-        <path d="M-34 150l6-66c2-22 16-32 30-32s28 10 30 32l6 66z" fill="#2b4a80" />
-        <path d="M-22 82l-46-30" stroke="#2b4a80" strokeWidth="15" strokeLinecap="round" /><circle cx="-70" cy="51" r="9" fill="#8d5524" />
+        <path d="M-34 150l6-66c2-22 16-32 30-32s28 10 30 32l6 66z" fill="#0a4f9e" />
+        <path d="M-22 82l-46-30" stroke="#0a4f9e" strokeWidth="15" strokeLinecap="round" /><circle cx="-70" cy="51" r="9" fill="#8d5524" />
         <circle cx="2" cy="26" r="22" fill="#8d5524" /><path d="M-21 26c-3-36 49-36 46 0-10-15-34-17-46 0z" fill="#1b1b22" />
         <path d="M-6 54l8 14 8-14z" fill="#fff" />
       </g>
       {/* table and learners */}
-      {head(122, 248, '#a0673b', '#4c77bb', '#1b1b22')}
-      {head(232, 252, '#c68642', '#16294d', '#2a1a12')}
-      {head(342, 248, '#7a4a24', '#6f97d6', '#14141a')}
-      <rect x="44" y="312" width="432" height="18" rx="9" fill="#16294d" />
-      <rect x="92" y="290" width="58" height="24" rx="4" fill="#fff" stroke="#b9c9e6" strokeWidth="2" /><rect x="312" y="290" width="58" height="24" rx="4" fill="#fff" stroke="#b9c9e6" strokeWidth="2" />
+      {head(122, 248, '#a0673b', '#0a6cd6', '#1b1b22')}
+      {head(232, 252, '#c68642', '#0b2f5e', '#2a1a12')}
+      {head(342, 248, '#7a4a24', '#5aa8ff', '#14141a')}
+      <rect x="44" y="312" width="432" height="18" rx="9" fill="#0b2f5e" />
+      <rect x="92" y="290" width="58" height="24" rx="4" fill="#fff" stroke="#bcd8fa" strokeWidth="2" /><rect x="312" y="290" width="58" height="24" rx="4" fill="#fff" stroke="#bcd8fa" strokeWidth="2" />
       <rect x="212" y="306" width="42" height="7" rx="3" fill="#f2b134" />
-      <rect x="120" y="345" width="200" height="11" rx="5" fill="#4c77bb" opacity=".35" /><rect x="190" y="362" width="200" height="11" rx="5" fill="#4c77bb" opacity=".18" />
+      <rect x="120" y="345" width="200" height="11" rx="5" fill="#0a6cd6" opacity=".35" /><rect x="190" y="362" width="200" height="11" rx="5" fill="#0a6cd6" opacity=".18" />
     </svg>
   );
 }
@@ -76,11 +76,11 @@ export function ClassroomArt({ className }: { className?: string }) {
 export function EmptyArt() {
   return (
     <svg viewBox="0 0 120 90" aria-hidden className="mb-4 h-20 w-auto">
-      <ellipse cx="60" cy="80" rx="46" ry="6" fill="#4c77bb" opacity=".15" />
-      <rect x="30" y="14" width="52" height="62" rx="8" fill="#4c77bb" opacity=".16" />
-      <rect x="40" y="8" width="52" height="62" rx="8" fill="var(--color-surface)" stroke="#4c77bb" strokeWidth="2.5" />
-      <rect x="50" y="22" width="32" height="5" rx="2.5" fill="#4c77bb" /><rect x="50" y="34" width="24" height="4" rx="2" fill="#4c77bb" opacity=".35" /><rect x="50" y="44" width="28" height="4" rx="2" fill="#4c77bb" opacity=".35" />
-      <circle cx="90" cy="62" r="13" fill="#4c77bb" /><path d="M84 62l4 4 8-8" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      <ellipse cx="60" cy="80" rx="46" ry="6" fill="#0a6cd6" opacity=".15" />
+      <rect x="30" y="14" width="52" height="62" rx="8" fill="#0a6cd6" opacity=".16" />
+      <rect x="40" y="8" width="52" height="62" rx="8" fill="var(--color-surface)" stroke="#0a6cd6" strokeWidth="2.5" />
+      <rect x="50" y="22" width="32" height="5" rx="2.5" fill="#0a6cd6" /><rect x="50" y="34" width="24" height="4" rx="2" fill="#0a6cd6" opacity=".35" /><rect x="50" y="44" width="28" height="4" rx="2" fill="#0a6cd6" opacity=".35" />
+      <circle cx="90" cy="62" r="13" fill="#0a6cd6" /><path d="M84 62l4 4 8-8" stroke="#fff" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }

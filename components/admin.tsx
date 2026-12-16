@@ -15,14 +15,14 @@ export function ResponsiveTable<T extends { id: string }>({ rows, cols, card, hr
         <tbody className="divide-y divide-outline-variant/60">{rows.map(r => (
           <tr key={r.id} onClick={href ? () => router.push(href(r)) : undefined} className={cn(href && 'cursor-pointer hover:bg-surface-low')}>{cols.map(c => <Td key={c.key} className={c.className}>{c.render(r)}</Td>)}</tr>))}</tbody>
       </Table></div>
-      <ul className="grid gap-3 md:grid-cols-2 xl:hidden">{rows.map(r => <li key={r.id}>{href ? <a href={href(r)} onClick={e => { e.preventDefault(); router.push(href(r)); }} className="block rounded-lg border border-outline-variant bg-surface p-4 active:bg-surface-low">{card(r)}</a> : <div className="rounded-xl border border-outline-variant bg-surface p-4">{card(r)}</div>}</li>)}</ul>
+      <ul className="grid gap-3 md:grid-cols-2 xl:hidden">{rows.map(r => <li key={r.id}>{href ? <a href={href(r)} onClick={e => { e.preventDefault(); router.push(href(r)); }} className="block h-full rounded-xl border border-outline-variant bg-surface p-4 shadow-card transition-colors hover:border-primary active:bg-surface-low">{card(r)}</a> : <div className="h-full rounded-xl border border-outline-variant bg-surface p-4 shadow-card">{card(r)}</div>}</li>)}</ul>
     </>
   );
 }
 
 export function HBars({ items, color = 'bg-primary', suffix = '', scale }: { scale?: number; items: { label: string; value: number }[]; color?: string; suffix?: string }) {
   const max = scale ?? Math.max(1, ...items.map(i => i.value));
-  return <ul className="space-y-3">{items.map(i => <li key={i.label}><div className="mb-1 flex justify-between text-[15px]"><span className="font-semibold">{i.label}</span><span className="num text-ink-variant">{i.value}{suffix}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-surface-high"><div className={cn('grow-x h-full rounded-full', color)} style={{ width: `${(i.value / max) * 100}%` }} /></div></li>)}</ul>;
+  return <ul className="space-y-3">{items.map(i => <li key={i.label}><div className="mb-1 flex justify-between text-sm"><span className="font-semibold">{i.label}</span><span className="num text-ink-variant">{i.value}{suffix}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-surface-high"><div className={cn('grow-x h-full rounded-full', color)} style={{ width: `${(i.value / max) * 100}%` }} /></div></li>)}</ul>;
 }
 
 export function Columns({ items, height = 140 }: { items: { label: string; value: number }[]; height?: number }) {

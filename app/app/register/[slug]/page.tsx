@@ -102,7 +102,7 @@ export default function Register() {
       <div className="space-y-6">
         {step === 0 && (
           <section>
-            <h2 className="text-lg font-bold"><Tx>{"Who are you registering?"}</Tx></h2>
+            <h2 className="text-base font-bold"><Tx>{"Who are you registering?"}</Tx></h2>
             <div className="mt-4 grid gap-4 md:grid-cols-2">
               {[{ v: 'individual' as const, a: 'Individual', b: `Reserve one seat for yourself · ${etb(t.fee)}`, c: 'Continue as individual →' }, { v: 'group' as const, a: 'Group', b: `Reserve seats for ${t.groupMin}–${t.groupMax} participants · ${t.discountPct}% off from ${t.discountFrom}`, c: 'Continue as a group →' }].map(o => (
                 <div key={o.v} className="flex flex-col items-start rounded-xl border border-field p-5 transition-colors hover:border-primary">
@@ -117,20 +117,20 @@ export default function Register() {
 
         {step === 1 && (
           <section className="space-y-5">
-            <div><h2 className="text-lg font-bold">{type === 'group' ? 'Participants' : 'Your details'}</h2><p className="mt-1 text-ink-variant">{type === 'group' ? 'Enter details directly, or paste a list from a spreadsheet or CSV.' : 'We use your profile and a few questions for this training.'}</p></div>
-            <div className="flex items-center gap-3 rounded-xl border border-outline-variant bg-surface-low p-4"><div className="min-w-0 flex-1"><p className="text-sm text-ink-variant">{type === 'group' ? 'Group contact' : 'Registering as'}</p><p className="font-bold">{me.name}</p><p className="truncate text-[15px] text-ink-variant">{me.email} · <span className="num">{fmtPhone(me.phone)}</span></p></div><Link href="/app/profile" className="text-[15px] font-semibold text-secondary underline"><Tx>{"Edit"}</Tx></Link></div>
+            <div><h2 className="text-base font-bold">{type === 'group' ? 'Participants' : 'Your details'}</h2><p className="mt-1 text-ink-variant">{type === 'group' ? 'Enter details directly, or paste a list from a spreadsheet or CSV.' : 'We use your profile and a few questions for this training.'}</p></div>
+            <div className="flex items-center gap-3 rounded-xl border border-outline-variant bg-surface-low p-4"><div className="min-w-0 flex-1"><p className="text-sm text-ink-variant">{type === 'group' ? 'Group contact' : 'Registering as'}</p><p className="font-bold">{me.name}</p><p className="truncate text-sm text-ink-variant">{me.email} · <span className="num">{fmtPhone(me.phone)}</span></p></div><Link href="/app/profile" className="text-sm font-semibold text-secondary underline"><Tx>{"Edit"}</Tx></Link></div>
             {type === 'group' && (<>
               <div className="grid gap-4 sm:grid-cols-2"><Field label="Organization name" required error={errs.org} htmlFor="org"><Input id="org" value={org} onChange={e => setOrg(e.target.value)} error={!!errs.org} /></Field><Field label="TIN (optional)" help="For the official receipt." htmlFor="tin"><Input id="tin" className="num" inputMode="numeric" value={tin} onChange={e => setTin(e.target.value)} /></Field></div>
               <div>
-                <div className="flex items-end justify-between gap-2"><div><h3 className="font-extrabold">Participants <span className="num text-ink-variant">({rows.length})</span></h3><p className="text-[15px] text-ink-variant">Minimum {t.groupMin}, maximum {t.groupMax}.</p></div><div className="flex gap-2"><Button size="sm" variant="secondary" icon={<ClipboardPaste className="size-4" />} onClick={() => setPaste(true)}>Paste list</Button><Button size="sm" icon={<Plus className="size-4" />} onClick={addRow}>Add</Button></div></div>
+                <div className="flex items-end justify-between gap-2"><div><h3 className="font-extrabold">Participants <span className="num text-ink-variant">({rows.length})</span></h3><p className="text-sm text-ink-variant">Minimum {t.groupMin}, maximum {t.groupMax}.</p></div><div className="flex gap-2"><Button size="sm" variant="secondary" icon={<ClipboardPaste className="size-4" />} onClick={() => setPaste(true)}>Paste list</Button><Button size="sm" icon={<Plus className="size-4" />} onClick={addRow}>Add</Button></div></div>
                 {errs.rows && <div className="mt-3"><Banner tone="bad">{errs.rows}</Banner></div>}
                 {rows.length === 0 ? <div className="mt-3 rounded-xl border-2 border-dashed border-outline-variant p-8 text-center text-ink-variant">No participants yet. Add them one by one, or paste a list.</div> : (
                   <ul className="mt-3 space-y-3">{rows.map((r, i) => { const e = errs.rows ? rowErr(r, rows) : []; return (
                     <li key={r.id} className={cn('rounded-xl border bg-surface p-3.5', e.length ? 'border-error' : 'border-outline-variant')}>
-                      <div className="mb-2 flex items-center justify-between"><span className="text-[15px] font-bold text-ink-variant">Participant {i + 1}</span><button aria-label={`Remove participant ${i + 1}`} onClick={() => setRows(rows.filter(x => x.id !== r.id))} className="size-9 rounded-full text-error hover:bg-error-container inline-flex items-center justify-center"><Trash2 className="size-4" /></button></div>
+                      <div className="mb-2 flex items-center justify-between"><span className="text-sm font-bold text-ink-variant">Participant {i + 1}</span><button aria-label={`Remove participant ${i + 1}`} onClick={() => setRows(rows.filter(x => x.id !== r.id))} className="size-9 rounded-full text-error hover:bg-error-container inline-flex items-center justify-center"><Trash2 className="size-4" /></button></div>
                       <div className="grid gap-3 sm:grid-cols-2"><Input aria-label="Full name" placeholder="Full name" value={r.name} onChange={e => setRow(r.id, 'name', e.target.value)} /><Input aria-label="Mobile" placeholder="Mobile 09…" inputMode="tel" value={r.phone} onChange={e => setRow(r.id, 'phone', e.target.value)} /><Input aria-label="Email" placeholder="Email (optional)" inputMode="email" value={r.email} onChange={e => setRow(r.id, 'email', e.target.value)} /><Select aria-label="Gender" value={r.gender} onChange={e => setRow(r.id, 'gender', e.target.value)}><option value="">Gender (optional)</option><option>Female</option><option>Male</option></Select></div>
                       {t.form.length > 0 && <div className="mt-3 border-t border-outline-variant pt-3"><DynamicForm fields={t.form.map(x => ({ ...x }))} answers={r.answers ?? {}} onChange={a => setRows(rows.map(x => x.id === r.id ? { ...x, answers: a } : x))} errors={errs.rows ? validateForm(t.form, r.answers ?? {}) : {}} idPrefix={r.id} /></div>}
-                      {e.length > 0 && <p className="mt-2 text-[15px] text-error" role="alert">{e.join(' · ')}</p>}
+                      {e.length > 0 && <p className="mt-2 text-sm text-error" role="alert">{e.join(' · ')}</p>}
                     </li>); })}</ul>)}
               </div>
             </>)}
@@ -140,14 +140,14 @@ export default function Register() {
 
         {step === 2 && (
           <section className="space-y-5">
-            <Card><h2 className="text-lg font-bold"><Tx>{"Bank transfer"}</Tx></h2>
+            <Card><h2 className="text-base font-bold"><Tx>{"Bank transfer"}</Tx></h2>
               <dl className="mt-1"><KV label="Payee">{data.settings.company}</KV>{acct && <><KV label="Bank">{acct.bank}</KV><KV label="Account" mono>{acct.number}</KV></>}<KV label="Amount" mono>{etb(total.total)}</KV></dl>
               {total.off > 0 && <p className="mt-2 text-ink-variant">{rows.length} × {etb(t.fee)} − {t.discountPct}% group discount ({etb(total.off)})</p>}</Card>
             <Field label="Which account did you pay into?" required error={errs.bank}>
               <div className="space-y-2">{accounts.map(a => (
                 <button key={a.id} type="button" aria-pressed={bank === a.id} onClick={() => setBank(a.id)} className={cn('flex w-full items-center gap-3 rounded-xl border-2 p-3.5 text-left', bank === a.id ? 'border-primary bg-surface-low' : 'border-outline-variant')}>
                   <span className={cn('size-5 shrink-0 rounded-full border-2 inline-flex items-center justify-center', bank === a.id ? 'border-primary' : 'border-outline')}>{bank === a.id && <span className="size-2.5 rounded-full bg-primary" />}</span>
-                  <span className="min-w-0 flex-1"><span className="block font-bold">{a.bank}</span><span className="num block text-[15px] text-ink">{a.number}</span><span className="block truncate text-sm text-ink-variant">{a.name}</span></span>
+                  <span className="min-w-0 flex-1"><span className="block font-bold">{a.bank}</span><span className="num block text-sm text-ink">{a.number}</span><span className="block truncate text-sm text-ink-variant">{a.name}</span></span>
                 </button>))}</div>
               {acct && <div className="mt-2"><CopyButton text={acct.number} label="Copy account number" /></div>}
             </Field>
@@ -162,12 +162,12 @@ export default function Register() {
 
         {step === 3 && (
           <section className="space-y-4">
-            <div><h2 className="text-lg font-bold"><Tx>{"Review and submit"}</Tx></h2><p className="mt-1 text-ink-variant"><Tx>{"We review within 1 working day."}</Tx></p></div>
+            <div><h2 className="text-base font-bold"><Tx>{"Review and submit"}</Tx></h2><p className="mt-1 text-ink-variant"><Tx>{"We review within 1 working day."}</Tx></p></div>
             <Card><dl><KV label="Training">{t.title}</KV><KV label="Starts">{fdate(t.startDate)}</KV><KV label="Registering">{type === 'group' ? `${org} · ${rows.length} people` : me.name}</KV>
               <KV label="Amount due" mono>{etb(total.total)}</KV><KV label="You paid" mono>{etb(Number(paid))}</KV><KV label="Account">{acct?.bank}</KV><KV label="Reference" mono>{ref.toUpperCase()}</KV><KV label="Receipt">{receipt}</KV></dl></Card>
             {Number(paid) !== total.total && <Banner tone="warn" title="The amount you paid is different">We will compare it with {etb(total.total)}. You may be asked to pay the difference.</Banner>}
             {type === 'group' && <Card pad={false}><div className="border-b border-outline-variant px-4 py-2.5 font-bold">Participants</div><ul className="divide-y divide-outline-variant/70">{rows.map(r => <li key={r.id} className="flex justify-between gap-3 px-4 py-2.5"><span className="truncate">{r.name}</span><span className="num text-ink-variant">{fmtPhone(r.phone)}</span></li>)}</ul></Card>}
-            <p className="text-[15px] text-ink-variant"><Tx>{"By submitting, you confirm the payment details are correct."}</Tx></p>
+            <p className="text-sm text-ink-variant"><Tx>{"By submitting, you confirm the payment details are correct."}</Tx></p>
           </section>
         )}
       </div>
@@ -182,7 +182,7 @@ export default function Register() {
       )}
       </div>
       <Card className="h-fit">
-        <p className="eyebrow"><Tx>{"Enrollment"}</Tx></p><p className="mt-2 text-base font-bold">{t.title}</p>
+        <p className="eyebrow"><Tx>{"Enrollment"}</Tx></p><p className="mt-2 text-sm font-bold">{t.title}</p>
         <dl className="mt-2"><KV label="Date">{fdate(t.startDate)}</KV><KV label="Venue">{t.venue}</KV><KV label="Fee" mono>{etb(t.fee)}</KV><KV label="Seats left" mono>{left}</KV></dl>
       </Card>
       </div>
@@ -199,9 +199,9 @@ function PasteModal({ open, onClose, onAdd }: { open: boolean; onClose: () => vo
   return (
     <Modal open={open} onClose={onClose} title="Paste participants" wide footer={<><Button variant="secondary" onClick={onClose}>Cancel</Button><Button disabled={!good.length} onClick={() => { onAdd(good.map(({ name, phone, email, gender }) => ({ name, phone, email, gender }))); setText(''); onClose(); }}>Add {good.length || ''} valid</Button></>}>
       <p className="text-ink-variant">One person per line: <span className="num"><Tx>{"Full name, Mobile, Email, Gender"}</Tx></span>. You can paste straight from Excel.</p>
-      <button onClick={template} className="mt-2 inline-flex items-center gap-1.5 text-[15px] font-semibold text-secondary underline"><Download className="size-4" />Download CSV template</button>
-      <Textarea className="num mt-3 min-h-40 text-[15px]" aria-label="Participants" value={text} onChange={e => setText(e.target.value)} placeholder={'Selam Wondimu, 0911000001, selam@example.com, Female'} />
-      {parsed.length > 0 && <div className="mt-3 space-y-2"><p className="text-[15px] font-semibold"><span className="text-success">{good.length} valid</span>{bad.length > 0 && <span className="text-error"> · {bad.length} with problems</span>}</p>{bad.map(b => <p key={b.line} className="rounded-lg bg-error-container px-3 py-2 text-[15px] text-on-error-container">Line {b.line}: check {b.e.join(', ')}</p>)}</div>}
+      <button onClick={template} className="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-secondary underline"><Download className="size-4" />Download CSV template</button>
+      <Textarea className="num mt-3 min-h-40 text-sm" aria-label="Participants" value={text} onChange={e => setText(e.target.value)} placeholder={'Selam Wondimu, 0911000001, selam@example.com, Female'} />
+      {parsed.length > 0 && <div className="mt-3 space-y-2"><p className="text-sm font-semibold"><span className="text-success">{good.length} valid</span>{bad.length > 0 && <span className="text-error"> · {bad.length} with problems</span>}</p>{bad.map(b => <p key={b.line} className="rounded-lg bg-error-container px-3 py-2 text-sm text-on-error-container">Line {b.line}: check {b.e.join(', ')}</p>)}</div>}
     </Modal>
   );
 }

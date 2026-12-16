@@ -45,7 +45,7 @@ export default function Trainings() {
             { key: 's', label: 'Status', render: t => <div className="flex flex-wrap gap-1"><StatusBadge status={t.status} />{t.visibility === 'link' && <Badge>Link only</Badge>}</div> },
             { key: 'a', label: '', render: t => <Button size="sm" variant="ghost" icon={<Copy className="size-4" />} onClick={e => { e.stopPropagation(); dup(t.id); }}>Duplicate</Button> },
           ]}
-          card={t => <div><Cover t={t} className="mb-3 h-24 w-full rounded-lg" iconSize="size-8" /><div className="flex items-start justify-between gap-2"><p className="font-bold leading-5">{t.title}</p><StatusBadge status={t.status} /></div><p className="mt-1 text-[15px] text-ink-variant">{fdate(t.startDate)} · <span className="num">{etb(t.fee)}</span>{t.visibility === 'link' ? ' · link only' : ''}</p><div className="mt-3">{fill(t.id, t.capacity)}</div></div>} />
+          card={t => <div><Cover t={t} className="mb-3 h-24 w-full rounded-lg" iconSize="size-8" /><div className="flex items-start justify-between gap-2"><p className="font-bold leading-5">{t.title}</p><StatusBadge status={t.status} /></div><p className="mt-1 text-sm text-ink-variant">{fdate(t.startDate)} · <span className="num">{etb(t.fee)}</span>{t.visibility === 'link' ? ' · link only' : ''}</p><div className="mt-3">{fill(t.id, t.capacity)}</div></div>} />
         <Pager {...p} />
       </div>
     </div>

@@ -10,14 +10,14 @@ export default function Reset() {
   const score = pwScore(pw);
   if (done) return (
     <div>
-      <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Password updated."}</Tx></h1>
+      <h1 className="text-[24px] leading-9 md:text-[28px] md:leading-11 font-bold"><Tx>{"Password updated."}</Tx></h1>
       <p className="mt-2 text-ink-variant"><Tx>{"You can now sign in with your new password."}</Tx></p>
-      <Link href="/signin" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-[15px] font-bold text-on-primary"><Tx>{"Sign in →"}</Tx></Link>
+      <Link href="/signin" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-sm font-bold text-on-primary"><Tx>{"Sign in →"}</Tx></Link>
     </div>
   );
   return (
     <div>
-      <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Choose a new password."}</Tx></h1>
+      <h1 className="text-[24px] leading-9 md:text-[28px] md:leading-11 font-bold"><Tx>{"Choose a new password."}</Tx></h1>
       <p className="mt-2 text-ink-variant"><Tx>{"Use at least 8 characters and avoid reusing an old password."}</Tx></p>
       <form className="mt-6 space-y-4" noValidate onSubmit={e => { e.preventDefault(); if (pw.length < 8) return setErr('Use at least 8 characters.'); if (pw !== pw2) return setErr('The two passwords do not match.'); setErr(''); setDone(true); }}>
         {err && <Banner tone="bad">{err}</Banner>}

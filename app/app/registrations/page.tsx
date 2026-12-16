@@ -28,10 +28,10 @@ export default function MyRegistrations() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-3"><StatusBadge status={r.status} />{r.type === 'group' && <span className="eyebrow">Group · {r.participants.length}</span>}</div>
-                        <p className="mt-3 text-[15px] font-bold">{tr.title}</p>
+                        <p className="mt-3 text-sm font-bold">{tr.title}</p>
                         <p className="num mt-0.5 text-ink-variant">{fdate(tr.startDate)} · {etb(r.amountPaid)} · sent {fdate(r.submittedAt)}</p>
                       </div>
-                      <Link href={`/app/registrations/${r.id}`} aria-label={`Open registration for ${tr.title}`} className="shrink-0 px-2 text-base font-bold">→</Link>
+                      <Link href={`/app/registrations/${r.id}`} aria-label={`Open registration for ${tr.title}`} className="shrink-0 px-2 text-sm font-bold">→</Link>
                     </div>
                     {r.status === 'correction' && <><p className="mt-2 text-ink-variant">{r.adminNote}</p><LinkButton href={`/app/registrations/${r.id}`} variant="secondary" className="mt-3">Fix & resubmit →</LinkButton></>}
                   </li>); })}</ul>
@@ -50,7 +50,7 @@ function Timeline({ r, title }: { r: Registration; title: string }) {
   else rows.push([r.status, r.adminNote || (r.status === 'approved' ? 'Your seat is confirmed.' : 'See the registration for details.')]);
   return (
     <Card className="hidden h-fit xl:block">
-      <h2 className="text-lg font-bold"><Tx>{"Status timeline"}</Tx></h2><p className="mt-1 text-ink-variant">{title}</p>
+      <h2 className="text-base font-bold"><Tx>{"Status timeline"}</Tx></h2><p className="mt-1 text-ink-variant">{title}</p>
       <ol className="mt-3">{rows.map(([st, text]) => <li key={st} className="border-t border-outline-variant py-3"><StatusBadge status={st} /><p className="mt-2 text-ink-variant">{text}</p></li>)}</ol>
     </Card>
   );

@@ -17,7 +17,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <header className="sticky top-0 z-30 border-b border-outline-variant bg-surface">
         <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-2 px-4 md:h-[72px] md:px-8">
           <TopBrand href="/" mark />
-          <nav aria-label="Site" className="hidden items-center gap-7 text-[15px] font-semibold text-ink-variant md:flex">
+          <nav aria-label="Site" className="hidden items-center gap-7 text-sm font-semibold text-ink-variant md:flex">
             <Link href="/#trainings" className="hover:text-primary">{t('nav.trainings', 'Trainings')}</Link>
             <Link href="/#how" className="hover:text-primary">{t('home.how', 'How it works')}</Link>
             <Link href="/verify-certificate" className="hover:text-primary">{t('home.verify', 'Verify certificate')}</Link>
@@ -101,7 +101,7 @@ export function TraineeShell({ children }: { children: React.ReactNode }) {
         <span className="eyebrow mr-2 hidden xl:inline"><Tx>{"Trainee portal"}</Tx></span><LangSwitch /><ThemeSwitch />
         <button onClick={() => setMenu(true)} aria-label="Account menu" className="h-9 rounded-lg border border-ink px-2.5 text-[13px] font-bold whitespace-nowrap">{initials(me.name)}<span className="hidden sm:inline"> · Account</span></button></>} />
       <aside className="fixed bottom-0 left-0 top-[68px] z-20 hidden w-[230px] overflow-y-auto border-r border-outline-variant bg-surface p-4 lg:block">
-        <nav className="space-y-2" aria-label="Trainee">{items.map(i => <Link key={i.href} href={i.href} aria-current={i.match(path) ? 'page' : undefined} className={cn('group flex h-11 items-center gap-3 rounded-lg px-3 text-[15px] transition-colors', i.match(path) ? 'bg-primary font-bold text-on-primary shadow-card' : 'text-ink-variant hover:bg-primary-container hover:text-primary')}><i.glyph aria-hidden className="size-4.5 transition-transform group-hover:scale-110" /><span className="flex-1">{i.label}</span>{i.href === '/app/registrations' && needs > 0 && <span className="size-2 rounded-full bg-error" aria-label="Needs attention" />}</Link>)}</nav>
+        <nav className="space-y-2" aria-label="Trainee">{items.map(i => <Link key={i.href} href={i.href} aria-current={i.match(path) ? 'page' : undefined} className={cn('group flex h-11 items-center gap-3 rounded-lg px-3 text-sm transition-colors', i.match(path) ? 'bg-primary font-bold text-on-primary shadow-card' : 'text-ink-variant hover:bg-primary-container hover:text-primary')}><i.glyph aria-hidden className="size-4.5 transition-transform group-hover:scale-110" /><span className="flex-1">{i.label}</span>{i.href === '/app/registrations' && needs > 0 && <span className="size-2 rounded-full bg-error" aria-label="Needs attention" />}</Link>)}</nav>
         <div className="mt-4 space-y-4 border-t border-outline-variant pt-4"><Link href="/" className="block px-3 text-sm font-bold hover:underline"><Tx>{"Public site"}</Tx></Link><p className="eyebrow">DBH · Addis Ababa</p></div>
       </aside>
       <main className="px-4 pb-28 pt-[88px] lg:ml-[230px] lg:px-11 lg:pb-14 lg:pt-[112px]"><div className="mx-auto max-w-[1130px]">{!me.emailVerified && <div className="mb-4"><Banner tone="warn" title="Verify your email to register" action={<Link className="font-bold underline" href="/verify"><Tx>{"Verify now"}</Tx></Link>}>We use it to send your approval and certificate.</Banner></div>}{children}</div></main>

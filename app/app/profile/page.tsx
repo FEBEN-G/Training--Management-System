@@ -30,7 +30,7 @@ export default function Profile() {
       <PageHeader title="My profile" sub="Manage your personal details, preferences and account." />
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_330px]">
         <div className="space-y-4">
-          <Card className="space-y-4"><h2 className="text-lg font-bold"><Tx>{"Personal details"}</Tx></h2>
+          <Card className="space-y-4"><h2 className="text-base font-bold"><Tx>{"Personal details"}</Tx></h2>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field label="Full name" required error={errs.name} help="As it should appear on your certificate."><Input value={f.name} onChange={e => set('name', e.target.value)} error={!!errs.name} /></Field>
               <Field label="Email" help="To change your email, contact DBH."><div className="flex items-center gap-2"><Input value={f.email} disabled />{me!.emailVerified ? <Badge tone="ok">Verified</Badge> : <LinkButton href="/verify" variant="secondary" size="sm">Verify</LinkButton>}</div></Field>
@@ -51,13 +51,13 @@ export default function Profile() {
             <div className="flex flex-wrap gap-2"><Button onClick={save} disabled={!dirty}>Save changes</Button>{dirty && <Button variant="secondary" onClick={() => { setF(me!); setDirty(false); setErrs({}); }}>Discard</Button>}</div>
           </Card>
 
-          <Card><h2 className="text-lg font-bold"><Tx>{"Security & privacy"}</Tx></h2>
+          <Card><h2 className="text-base font-bold"><Tx>{"Security & privacy"}</Tx></h2>
             <ul className="mt-2">{[{ a: 'Change password', b: 'Update your account password.', go: () => { setPwErr(''); setPwOpen(true); } }, { a: 'Download my data', b: 'We email you a copy within 24 hours.', go: () => toast('We will email your data export within 24 hours', 'info') }, { a: 'Delete my data', b: 'Remove your account details. Issued certificates stay verifiable.', go: () => setDel(true) }].map(x => (
               <li key={x.a} className="border-b border-outline-variant last:border-0"><button onClick={x.go} className="flex w-full items-center justify-between gap-3 py-3 text-left hover:underline"><span><span className="block font-bold">{x.a}</span><span className="block text-ink-variant">{x.b}</span></span><span aria-hidden>→</span></button></li>))}</ul>
           </Card>
         </div>
 
-        <Card><h2 className="text-lg font-bold"><Tx>{"Preferences"}</Tx></h2>
+        <Card><h2 className="text-base font-bold"><Tx>{"Preferences"}</Tx></h2>
           <p className="eyebrow mb-2 mt-3"><Tx>{"Language"}</Tx></p>
           <div className="flex gap-1.5">{(['en', 'am'] as Lang[]).map(l => <Button key={l} variant={f.language === l ? 'primary' : 'secondary'} aria-pressed={f.language === l} onClick={() => { setF({ ...f, language: l }); update(d => { d.users.find(x => x.id === me!.id)!.language = l; }); setLang(l); }}>{l === 'en' ? 'English' : 'አማርኛ'}</Button>)}</div>
           <div className="mt-3 border-t border-outline-variant pt-3"><Toggle checked={!f.smsOptOut} onChange={v => { setF({ ...f, smsOptOut: !v }); update(d => { d.users.find(x => x.id === me!.id)!.smsOptOut = !v; }); toast(v ? 'SMS reminders on' : 'SMS reminders off'); }} label="SMS notifications" sub="Registration and class reminders." /></div>

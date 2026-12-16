@@ -37,7 +37,7 @@ export default function RegistrationDetail() {
       <div className="grid items-start gap-4 xl:grid-cols-[minmax(0,1fr)_320px]">
       <div className="min-w-0">
       <div className="flex flex-wrap items-center gap-3"><StatusBadge status={r.status} />{r.resubmissions > 0 && <span className="text-ink-variant">Sent again {r.resubmissions}×</span>}</div>
-      <h2 className="mt-2 text-lg font-bold">{t.title}</h2>
+      <h2 className="mt-2 text-base font-bold">{t.title}</h2>
       {isNew && r.status === 'pending' && <div className="mt-4"><Banner tone="ok" title="Registration sent">We received your receipt and sent a confirmation email. We review within 1 working day.</Banner></div>}
       {r.status === 'approved' && <div className="mt-4"><Banner tone="ok" title="Your seat is confirmed" action={<LinkButton href={`/app/trainings/${t.slug}`} variant="secondary" size="sm">Open training page</LinkButton>}>{r.adminNote || 'See you at the first session.'}</Banner></div>}
       {r.status === 'rejected' && <div className="mt-4"><Banner tone="bad" title="Registration rejected" action={<LinkButton href={`/app/register/${t.slug}`} variant="secondary" size="sm">Register again</LinkButton>}>{r.adminNote}</Banner></div>}
@@ -48,7 +48,7 @@ export default function RegistrationDetail() {
           <li key={i} className="flex flex-col items-center text-center">
             <span className={cn('inline-flex size-9 items-center justify-center rounded-full', s.state === 'done' || s.state === 'ok' ? 'bg-primary text-on-primary' : s.state === 'now' ? 'bg-primary text-on-primary' : s.state === 'bad' ? 'bg-surface border border-error text-error' : 'bg-surface-mid text-ink-variant')}>
               {s.state === 'done' || s.state === 'ok' ? <Check className="size-4" /> : s.state === 'bad' ? <CircleX className="size-4" /> : s.state === 'now' ? <FileSearch className="size-4" /> : <Clock className="size-4" />}</span>
-            <span className="mt-1.5 text-[15px] font-bold leading-4">{s.label}</span><span className="text-sm text-ink-variant">{s.sub}</span>
+            <span className="mt-1.5 text-sm font-bold leading-4">{s.label}</span><span className="text-sm text-ink-variant">{s.sub}</span>
           </li>))}
       </ol>
 
@@ -66,7 +66,7 @@ export default function RegistrationDetail() {
         <Card><h2 className="mb-1 font-extrabold"><Tx>{"Payment"}</Tx></h2><dl><KV label="Expected" mono>{etb(r.expected)}</KV><KV label="You paid" mono>{etb(r.amountPaid)}</KV><KV label="Reference" mono>{r.reference}</KV><KV label="Registered as">{r.type === 'group' ? r.groupName : 'Individual'}</KV></dl></Card>
         <Card><h2 className="mb-3 font-extrabold"><Tx>{"Your receipt"}</Tx></h2><ReceiptView data={r.receiptData} name={r.receiptName} amount={r.amountPaid} reference={r.reference} /></Card>
       </div>
-      {r.type === 'group' && <Card pad={false} className="mt-4"><div className="flex items-center justify-between border-b border-outline-variant px-4 py-3"><h2 className="font-extrabold">Participants ({r.participants.length})</h2></div><ul className="divide-y divide-outline-variant/70">{r.participants.map(p => <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-2.5"><div className="min-w-0"><p className="truncate font-semibold">{p.name}</p><p className="num text-[15px] text-ink-variant">{fmtPhone(p.phone)}</p></div><span className="flex shrink-0 items-center gap-3"><StatusBadge status={p.status === 'removed' ? 'cancelled' : p.status} />{['pending', 'approved'].includes(r.status) && p.status !== 'removed' && new Date(t.startDate) > new Date('2026-12-16') && <button className="text-sm font-bold underline" onClick={() => { setSwapErr(''); setSwap({ id: p.id, name: '', phone: '', email: '' }); }}><Tx>{"Replace"}</Tx></button>}</span></li>)}</ul></Card>}
+      {r.type === 'group' && <Card pad={false} className="mt-4"><div className="flex items-center justify-between border-b border-outline-variant px-4 py-3"><h2 className="font-extrabold">Participants ({r.participants.length})</h2></div><ul className="divide-y divide-outline-variant/70">{r.participants.map(p => <li key={p.id} className="flex items-center justify-between gap-3 px-4 py-2.5"><div className="min-w-0"><p className="truncate font-semibold">{p.name}</p><p className="num text-sm text-ink-variant">{fmtPhone(p.phone)}</p></div><span className="flex shrink-0 items-center gap-3"><StatusBadge status={p.status === 'removed' ? 'cancelled' : p.status} />{['pending', 'approved'].includes(r.status) && p.status !== 'removed' && new Date(t.startDate) > new Date('2026-12-16') && <button className="text-sm font-bold underline" onClick={() => { setSwapErr(''); setSwap({ id: p.id, name: '', phone: '', email: '' }); }}><Tx>{"Replace"}</Tx></button>}</span></li>)}</ul></Card>}
 
       <div className="mt-6 flex flex-col gap-2 sm:flex-row">
         {r.status === 'approved' && t.surveyOpen && !hasFb && <LinkButton href={`/app/feedback/${t.id}`}>Give feedback</LinkButton>}
@@ -74,7 +74,7 @@ export default function RegistrationDetail() {
       </div>
       </div>
       <div className="space-y-4">
-        <Card className="h-fit"><p className="eyebrow"><Tx>{"Enrollment"}</Tx></p><p className="mt-2 text-base font-bold">{t.title}</p><dl className="mt-2"><KV label="Date">{fdate(t.startDate)}</KV><KV label="Venue">{t.venue}</KV><KV label="Fee" mono>{etb(t.fee)}</KV></dl></Card>
+        <Card className="h-fit"><p className="eyebrow"><Tx>{"Enrollment"}</Tx></p><p className="mt-2 text-sm font-bold">{t.title}</p><dl className="mt-2"><KV label="Date">{fdate(t.startDate)}</KV><KV label="Venue">{t.venue}</KV><KV label="Fee" mono>{etb(t.fee)}</KV></dl></Card>
         <Card><p className="eyebrow">{r.reference} · {fdate(r.submittedAt)}</p><p className="mt-2 text-ink-variant">{r.status === 'approved' ? 'Your seat is confirmed.' : r.status === 'rejected' ? 'This registration was not accepted.' : r.status === 'cancelled' ? 'This registration was cancelled.' : 'Your seat will be confirmed after the receipt is reviewed.'}</p></Card>
       </div>
       </div>

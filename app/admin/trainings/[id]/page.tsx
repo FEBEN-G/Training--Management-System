@@ -69,13 +69,13 @@ function DetailsTab({ t, set, errs, cats }: TabP & { errs: Record<string, string
   return (
     <div className="space-y-4">
       <Card>
-        <h2 className="text-lg font-bold">Training banner</h2>
+        <h2 className="text-base font-bold">Training banner</h2>
         <p className="mb-3 mt-1 text-ink-variant">Shown on the training card and at the top of its page. Press Save to keep a new banner.</p>
         <BannerUpload value={t.banner} onChange={banner => set({ banner })} />
       </Card>
 
       <Card className="space-y-4">
-        <div><h2 className="text-lg font-bold">Training details</h2><p className="mt-1 text-ink-variant">Set the core information trainees see in the catalog.</p></div>
+        <div><h2 className="text-base font-bold">Training details</h2><p className="mt-1 text-ink-variant">Set the core information trainees see in the catalog.</p></div>
         <Field label="Training title" required error={errs.title} htmlFor="ti"><Input id="ti" value={t.title} onChange={e => set({ title: e.target.value })} error={!!errs.title} /></Field>
         <Field label="Description" htmlFor="de"><Textarea id="de" value={t.description} onChange={e => set({ description: e.target.value })} /></Field>
         <div className="grid gap-3 sm:grid-cols-3">
@@ -86,7 +86,7 @@ function DetailsTab({ t, set, errs, cats }: TabP & { errs: Record<string, string
         <Field label="Lead trainer"><Select value={t.trainerIds[0] ?? ''} onChange={e => set({ trainerIds: e.target.value ? [e.target.value, ...t.trainerIds.filter(x => x !== e.target.value)] : t.trainerIds.slice(1) })}><option value="">To be confirmed</option>{data.trainers.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</Select></Field>
       </Card>
 
-      <Card className="space-y-4"><h2 className="text-lg font-bold">Dates and seats</h2>
+      <Card className="space-y-4"><h2 className="text-base font-bold">Dates and seats</h2>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
           <Field label="Start date" required error={errs.startDate}><Input type="date" value={t.startDate} onChange={e => set({ startDate: e.target.value })} error={!!errs.startDate} /></Field>
           <Field label="End date" required error={errs.endDate}><Input type="date" value={t.endDate} onChange={e => set({ endDate: e.target.value })} error={!!errs.endDate} /></Field>
@@ -95,7 +95,7 @@ function DetailsTab({ t, set, errs, cats }: TabP & { errs: Record<string, string
         </div>
       </Card>
 
-      <Card className="space-y-4"><h2 className="text-lg font-bold">Catalog information</h2>
+      <Card className="space-y-4"><h2 className="text-base font-bold">Catalog information</h2>
         <div className="grid gap-3 sm:grid-cols-2">
           <Field label="Category"><Select value={t.categoryId} onChange={e => set({ categoryId: e.target.value })}>{cats.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}</Select></Field>
           <Field label="Language of delivery"><Select value={t.language} onChange={e => set({ language: e.target.value })}><option>English</option><option>አማርኛ</option><option>English and አማርኛ</option><option>Afaan Oromoo</option></Select></Field>
@@ -104,7 +104,7 @@ function DetailsTab({ t, set, errs, cats }: TabP & { errs: Record<string, string
         <Field label="What participants will learn" help="One outcome per line."><Textarea value={t.outcomes.join('\n')} onChange={e => set({ outcomes: e.target.value.split('\n') })} /></Field>
       </Card>
 
-      <Card className="space-y-4"><h2 className="text-lg font-bold">Visibility and groups</h2>
+      <Card className="space-y-4"><h2 className="text-base font-bold">Visibility and groups</h2>
         <Field label="Who can find it"><Segmented value={t.visibility === 'draft' ? 'public' : t.visibility} onChange={v => set({ visibility: v })} options={[{ value: 'public', label: 'Public' }, { value: 'link', label: 'Link only' }]} className="w-full sm:w-72" /></Field>
         <p className="text-ink-variant">{t.visibility === 'link' ? 'Hidden from the catalog. Only people with the link can see and register.' : 'Listed on the home page and in the catalog once published.'}</p>
         <Toggle checked={t.allowGroup} onChange={v => set({ allowGroup: v })} label="Allow group registration" sub="Organizations can register several people at once." />
@@ -123,7 +123,7 @@ function FormTab({ t, set }: TabP) {
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
       <Card>
-        <h2 className="text-lg font-bold">Field library</h2><p className="mt-2 text-ink-variant">Choose a field type to add it to the form.</p>
+        <h2 className="text-base font-bold">Field library</h2><p className="mt-2 text-ink-variant">Choose a field type to add it to the form.</p>
         <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">{TYPES.map(x => <button key={x.v} onClick={() => add(x.v)} className="h-9 rounded-lg border border-outline-variant px-3 text-sm font-bold hover:border-ink">+ {x.l}</button>)}</div>
         <p className="eyebrow mb-1.5 mt-4">Templates</p>
         <Select aria-label="Load template" value="" onChange={e => { const tp = data.templates.find(x => x.id === e.target.value); if (tp) { set({ form: tp.fields.map(x => ({ ...x, id: uid('f') })) }); toast('Template loaded'); } }}><option value="">Load a template…</option>{data.templates.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</Select>
@@ -131,7 +131,7 @@ function FormTab({ t, set }: TabP) {
         <Modal open={tplName !== null} onClose={() => setTplName(null)} title="Save as template" footer={<><Button variant="secondary" onClick={() => setTplName(null)}>Cancel</Button><Button disabled={!tplName?.trim()} onClick={() => { const n = tplName!.trim(); update(d => { d.templates.push({ id: uid('tpl'), name: n, fields: structuredClone(t.form) }); logAudit(d, me!.name, 'template.saved', n); }); setTplName(null); toast('Template saved'); }}>Save</Button></>}><Field label="Template name"><Input value={tplName ?? ''} onChange={e => setTplName(e.target.value)} /></Field></Modal>
       </Card>
       <Card>
-        <h2 className="text-lg font-bold">Registration form</h2><p className="mt-2 text-ink-variant">Name, email and mobile come from the profile.</p>
+        <h2 className="text-base font-bold">Registration form</h2><p className="mt-2 text-ink-variant">Name, email and mobile come from the profile.</p>
         {t.form.length === 0 ? <div className="mt-3 rounded-lg border border-dashed border-outline p-8 text-center text-ink-variant">+ Add a field from the library</div> : (
           <ol className="mt-3 space-y-3">{t.form.map((x, i) => (
             <li key={x.id}>
@@ -148,7 +148,7 @@ function FormTab({ t, set }: TabP) {
             </li>))}</ol>)}
       </Card>
       <Card className="lg:col-span-2 xl:col-span-1">
-        <h2 className="text-lg font-bold">Live preview</h2><p className="mb-3 mt-2 text-ink-variant">What trainees will see</p>
+        <h2 className="text-base font-bold">Live preview</h2><p className="mb-3 mt-2 text-ink-variant">What trainees will see</p>
         {t.form.length ? <DynamicForm fields={t.form} answers={ans} onChange={setAns} /> : <p className="text-ink-variant">Questions you add appear here.</p>}
       </Card>
       {edit && <FieldModal field={edit} others={t.form.filter(f => f.id !== edit.id && ['yesno', 'select'].includes(f.type))} onClose={() => setEdit(null)} onSave={saveField} />}
@@ -185,7 +185,7 @@ function ScheduleTab({ t, set }: TabP) {
   return (
     <div className="space-y-4">
       <Card>
-        <h2 className="text-lg font-bold">Session schedule</h2>
+        <h2 className="text-base font-bold">Session schedule</h2>
         <p className="mb-3 mt-1 text-ink-variant">{t.startDate ? `${fdate(t.startDate)} – ${fdate(t.endDate)}` : 'Dates not set'} · East Africa Time (UTC+3)</p>
         {sorted.length === 0 ? <Empty title="No sessions yet" sub="Add sessions so trainees and trainers see the plan, and attendance can be taken." /> : (
           <div className="rounded-lg border border-outline-variant">
@@ -200,7 +200,7 @@ function ScheduleTab({ t, set }: TabP) {
           </div>)}
         <Button size="lg" className="mt-3" onClick={() => setEdit({ id: uid('s'), no: t.sessions.length + 1, date: t.startDate, start: '09:00', end: '12:30', topic: '', venue: t.venue, trainerId: t.trainerIds[0] ?? '' })}>+ Add session</Button>
       </Card>
-      <Card className="space-y-3"><h3 className="text-lg font-bold">Trainers on this training</h3>
+      <Card className="space-y-3"><h3 className="text-base font-bold">Trainers on this training</h3>
         <div className="flex flex-wrap gap-2">{trainers.map(tr => { const on = t.trainerIds.includes(tr.id); return <button key={tr.id} aria-pressed={on} onClick={() => set({ trainerIds: on ? t.trainerIds.filter(x => x !== tr.id) : [...t.trainerIds, tr.id] })} className={cn('h-9 rounded-lg border px-3 text-sm font-bold', on ? 'border-primary bg-primary text-on-primary' : 'border-outline-variant text-ink-variant')}>{tr.name}</button>; })}</div></Card>
       {edit && <SessionModal s={edit} trainerIds={t.trainerIds.length ? t.trainerIds : trainers.map(x => x.id)} onClose={() => setEdit(null)} onSave={save} />}
     </div>
@@ -229,7 +229,7 @@ function MaterialsTab({ t, set }: TabP) {
   return (
     <div>
       <Card>
-        <h2 className="text-lg font-bold">Course materials</h2>
+        <h2 className="text-base font-bold">Course materials</h2>
         <p className="mb-3 mt-1 text-ink-variant">Only trainees with an approved seat can access materials that are switched on.</p>
         {t.materials.length > 0 && <div className="mb-3 rounded-lg border border-outline-variant">
           <div className="hidden grid-cols-[2fr_1.2fr_1.4fr_2rem] gap-3 border-b border-outline-variant px-3 py-2.5 md:grid">{['File', 'Type', 'Access'].map(h => <p key={h} className="eyebrow">{h}</p>)}</div>
@@ -241,7 +241,7 @@ function MaterialsTab({ t, set }: TabP) {
           </li>)}</ul>
         </div>}
         <div className="rounded-lg border border-dashed border-outline-variant p-4" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); addFiles(e.dataTransfer.files); }}>
-          <p className="text-[15px] font-bold">Drop files here or choose files</p>
+          <p className="text-sm font-bold">Drop files here or choose files</p>
           <p className="mt-2 text-[13px] text-ink-variant">PDF, DOCX, PPTX, XLSX or ZIP · Up to 20 MB each</p>
           <input ref={input} type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xlsx,.zip" className="sr-only" tabIndex={-1} onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
           <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="secondary" onClick={() => input.current?.click()}>Choose files</Button><Button size="sm" variant="ghost" onClick={() => { setM({ id: uid('m'), title: '', kind: 'link', downloads: 0, visible: true }); setAdd(true); }}>Add a link</Button></div>
@@ -262,7 +262,7 @@ function CompletionTab({ t, set }: TabP) {
   return (
     <div className="space-y-4">
       <Card className="space-y-4">
-        <div><h2 className="text-lg font-bold">Eligibility rules</h2><p className="mt-1 text-ink-variant">A trainee is eligible when all conditions are met. You can still issue manually.</p></div>
+        <div><h2 className="text-base font-bold">Eligibility rules</h2><p className="mt-1 text-ink-variant">A trainee is eligible when all conditions are met. You can still issue manually.</p></div>
         <Field label="Minimum attendance (%)"><Input className="num" inputMode="numeric" value={c.minAttendance} onChange={e => up({ minAttendance: pct(e.target.value) })} aria-label="Minimum attendance" /></Field>
         <Field label="Minimum grade (%)"><Input className="num" inputMode="numeric" value={c.passMark} onChange={e => up({ passMark: pct(e.target.value) })} aria-label="Minimum grade" /></Field>
         <Field label="Certificate template"><Input value="DBH standard" disabled /></Field>
@@ -277,7 +277,7 @@ function SurveyTab({ t, set }: TabP) {
   const list = t.surveyQuestions ?? [];
   return (
     <Card className="space-y-4">
-      <div><h2 className="text-lg font-bold">Feedback survey</h2><p className="mt-1 text-ink-variant">A short survey for approved trainees. Results appear on the Feedback page.</p></div>
+      <div><h2 className="text-base font-bold">Feedback survey</h2><p className="mt-1 text-ink-variant">A short survey for approved trainees. Results appear on the Feedback page.</p></div>
       <Toggle checked={t.surveyOpen} onChange={v => set({ surveyOpen: v })} label="Survey is open" sub="Trainees see “Give feedback” on their registration." />
       <div><p className="eyebrow mb-1.5">Always asked</p><p className="text-ink-variant">Overall rating, content, trainer, venue, materials, would you recommend it, and an open comment.</p></div>
       <div className="space-y-2"><p className="eyebrow">Your extra questions</p>
@@ -292,7 +292,7 @@ function RemindersTab({ t, set }: TabP) {
   return (
     <div>
       <Card>
-        <h2 className="text-lg font-bold">Reminder schedule</h2><p className="mb-3 mt-1 text-ink-variant">Sent to approved trainees who have not opted out, based on the session dates.</p>
+        <h2 className="text-base font-bold">Reminder schedule</h2><p className="mb-3 mt-1 text-ink-variant">Sent to approved trainees who have not opted out, based on the session dates.</p>
         <div className="rounded-lg border border-outline-variant">
           <div className="hidden grid-cols-[2fr_1.4fr_1fr_1fr] gap-3 border-b border-outline-variant px-3 py-2.5 md:grid">{['Message', 'Send at', 'Channel', 'Status'].map(h => <p key={h} className="eyebrow">{h}</p>)}</div>
           <ul>{([['d3', 'Getting ready', '3 days before the first session'], ['d1', 'Venue and check-in', '1 day before each session'], ['morning', 'Today’s session', 'Morning of each session']] as const).map(([k, title, when]) => <li key={k} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-outline-variant px-3 py-3 last:border-0 md:grid-cols-[2fr_1.4fr_1fr_1fr]">
@@ -319,17 +319,17 @@ function ShareTab({ t, set }: TabP) {
   return (
     <div className="space-y-4">
       <Card>
-        <h2 className="text-lg font-bold">Share this training</h2><p className="mt-1 text-ink-variant">Anyone with this link sees the public page.</p>
+        <h2 className="text-base font-bold">Share this training</h2><p className="mt-1 text-ink-variant">Anyone with this link sees the public page.</p>
         <p className="eyebrow mb-1.5 mt-3">Public link</p>
         <div className="flex items-center gap-2"><Input className="num" readOnly aria-label="Public link" value={link('website')} /><CopyButton text={link('website')} /></div>
         <div className="mt-3 flex flex-wrap gap-2">{channels.map(c => <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center rounded-lg border border-outline-variant px-3 text-sm font-bold hover:border-ink">{c.label}</a>)}</div>
         <div className="mt-3 flex flex-wrap items-center gap-4 rounded-lg border border-outline-variant p-4">
           <QR value={link('qr')} size={104} />
-          <div><h3 className="text-base font-bold">QR download</h3><p className="mt-1 text-ink-variant">Print the code on an invitation or poster.</p><Button size="sm" variant="secondary" className="mt-3" onClick={() => toast('QR code saved (demo)', 'info')}>Download QR</Button></div>
+          <div><h3 className="text-sm font-bold">QR download</h3><p className="mt-1 text-ink-variant">Print the code on an invitation or poster.</p><Button size="sm" variant="secondary" className="mt-3" onClick={() => toast('QR code saved (demo)', 'info')}>Download QR</Button></div>
         </div>
       </Card>
-      <Card className="space-y-3"><h2 className="text-lg font-bold">Page views by source</h2>{total === 0 ? <p className="text-ink-variant">No visits yet.</p> : Object.entries(t.sources).sort((a, b) => b[1] - a[1]).map(([k, v]) => <div key={k}><div className="mb-1 flex justify-between text-[15px]"><span className="font-bold">{k}</span><span className="num text-ink-variant">{v} · {Math.round(v / total * 100)}%</span></div><div className="h-1.5 rounded-full bg-surface-high"><div className="h-full rounded-full bg-primary" style={{ width: `${v / total * 100}%` }} /></div></div>)}</Card>
-      <Card className="space-y-3"><h2 className="text-lg font-bold">Who can see it</h2><Segmented value={t.visibility === 'draft' ? 'public' : t.visibility} onChange={v => set({ visibility: v })} options={[{ value: 'public', label: 'Public' }, { value: 'link', label: 'Link only' }]} className="w-full sm:w-72" /><p className="text-ink-variant">Fee {etb(t.fee)} · registrations close on the deadline.</p></Card>
+      <Card className="space-y-3"><h2 className="text-base font-bold">Page views by source</h2>{total === 0 ? <p className="text-ink-variant">No visits yet.</p> : Object.entries(t.sources).sort((a, b) => b[1] - a[1]).map(([k, v]) => <div key={k}><div className="mb-1 flex justify-between text-sm"><span className="font-bold">{k}</span><span className="num text-ink-variant">{v} · {Math.round(v / total * 100)}%</span></div><div className="h-1.5 rounded-full bg-surface-high"><div className="h-full rounded-full bg-primary" style={{ width: `${v / total * 100}%` }} /></div></div>)}</Card>
+      <Card className="space-y-3"><h2 className="text-base font-bold">Who can see it</h2><Segmented value={t.visibility === 'draft' ? 'public' : t.visibility} onChange={v => set({ visibility: v })} options={[{ value: 'public', label: 'Public' }, { value: 'link', label: 'Link only' }]} className="w-full sm:w-72" /><p className="text-ink-variant">Fee {etb(t.fee)} · registrations close on the deadline.</p></Card>
       <LinkButton href={`/t/${t.slug}`} size="lg">Public site</LinkButton>
     </div>
   );

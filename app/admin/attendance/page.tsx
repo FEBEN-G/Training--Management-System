@@ -33,12 +33,12 @@ export default function Attendance() {
       {!t || users.length === 0 ? <Card className="mt-4"><Empty title="No approved trainees yet" sub="Approved registrations for this training appear here." /></Card> : view === 'attendance' ? (
         <div className="mt-4 space-y-4">
           <Card>
-            <div className="flex items-start justify-between gap-3"><h2 className="min-w-0 text-base font-bold">{ses?.topic || 'Session overview'}</h2><Badge tone={ses && ses.date >= '2026-12-16' ? 'ok' : 'info'}>{ses && ses.date >= '2026-12-16' ? 'Scheduled' : 'Held'}</Badge></div>
+            <div className="flex items-start justify-between gap-3"><h2 className="min-w-0 text-sm font-bold">{ses?.topic || 'Session overview'}</h2><Badge tone={ses && ses.date >= '2026-12-16' ? 'ok' : 'info'}>{ses && ses.date >= '2026-12-16' ? 'Scheduled' : 'Held'}</Badge></div>
             <p className="num mt-1.5 text-ink-variant">{users.length} enrolled · {count} present · {users.length - count} absent</p>
             <p className="mt-1 text-ink-variant">{data.trainers.find(x => x.id === ses?.trainerId)?.name ?? 'Trainer to be confirmed'} / {ses?.venue || t.venue}</p>
           </Card>
           <Card>
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-lg font-bold">Trainee roster</h2>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2"><h2 className="text-base font-bold">Trainee roster</h2>
               <div className="flex gap-2"><Button size="sm" variant="secondary" onClick={() => { const d: Record<string, boolean> = { ...draft }; users.forEach(u => { d[key(u.id, sn)] = true; }); setDraft(d); setDirty(true); }}>All present</Button>
                 <Button size="sm" variant="secondary" onClick={() => { downloadCsv('attendance.csv', [['Trainee', 'Status', 'Grade', 'Completion'], ...users.map(u => { const c = completionOf(data, tid, u.id); return [u.name, present(u.id) ? 'Present' : 'Absent', c.score === null ? '' : c.score, c.reasons.length ? 'Incomplete' : 'Eligible']; })]); toast('CSV downloaded'); }}>Export CSV</Button></div></div>
             <div className="hidden grid-cols-[2fr_1fr_1fr_1fr] gap-3 rounded-md bg-surface-high px-3 py-2.5 md:grid">{['Trainee', 'Status', 'Grade', 'Completion'].map(h => <p key={h} className="eyebrow">{h}</p>)}</div>
@@ -52,11 +52,11 @@ export default function Attendance() {
         </div>
       ) : (
         <div className="mt-4 space-y-4">
-          <div className="flex gap-2"><Input placeholder="New assessment, e.g. Midterm" value={newA} onChange={e => setNewA(e.target.value)} className="max-w-xs" /><p className="self-center text-[15px] text-ink-variant">Type a name, then enter a score in the new column.</p></div>
+          <div className="flex gap-2"><Input placeholder="New assessment, e.g. Midterm" value={newA} onChange={e => setNewA(e.target.value)} className="max-w-xs" /><p className="self-center text-sm text-ink-variant">Type a name, then enter a score in the new column.</p></div>
           {assessments.length === 0 && <Banner tone="info">No assessments yet. Add one above, then enter scores.</Banner>}
           <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface"><table className="w-full text-sm"><thead><tr className="bg-surface-low"><th className="px-4 py-2.5 text-left text-sm font-bold uppercase tracking-wide text-ink-variant">Trainee</th>{[...assessments, ...(newA.trim() && !assessments.includes(newA.trim()) ? [newA.trim()] : [])].map(a => <th key={a} className="px-3 py-2.5 text-left text-sm font-bold uppercase tracking-wide text-ink-variant">{a}</th>)}</tr></thead>
             <tbody className="divide-y divide-outline-variant/60">{users.map(u => <tr key={u.id}><td className="px-4 py-2 font-semibold whitespace-nowrap">{u.name}</td>{[...assessments, ...(newA.trim() && !assessments.includes(newA.trim()) ? [newA.trim()] : [])].map(a => { const g = grade(u.id, a); const max = data.grades.find(x => x.trainingId === tid && x.assessment === a)?.max ?? 100; return <td key={a} className="px-3 py-2"><div className="flex items-center gap-1.5"><Input aria-label={`${a} for ${u.name}`} className="num h-10 w-20" inputMode="numeric" value={g?.score ?? ''} onChange={e => setGrade(u.id, a, e.target.value.replace(/\D/g, ''), max)} /><span className="num text-sm text-ink-variant">/{max}</span></div></td>; })}</tr>)}</tbody></table></div>
-          <p className="text-[15px] text-ink-variant">Grades save as you type.</p>
+          <p className="text-sm text-ink-variant">Grades save as you type.</p>
           <Select className="hidden" aria-hidden><option /></Select>
         </div>)}
     </div>

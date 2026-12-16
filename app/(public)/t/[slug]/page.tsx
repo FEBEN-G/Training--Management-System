@@ -30,7 +30,7 @@ export default function PublicTraining() {
         <section className="grid items-center gap-6 border-b border-outline-variant py-6 lg:grid-cols-[minmax(0,1fr)_344px] lg:py-8">
           <div className="min-w-0">
             <p className="eyebrow flex items-center gap-2"><span className={`size-1.5 rounded-full ${reason ? 'bg-warning' : 'bg-success'}`} />{reason ? 'Registration closed' : 'Registration open'}{t.visibility === 'link' ? ' · Invite only' : ''}</p>
-            <h1 className="mt-3 text-[32px] leading-10 md:text-[48px] md:leading-[60px] lg:text-[60px] lg:leading-[72px] font-bold tracking-tight">{t.title}</h1>
+            <h1 className="mt-3 text-[26px] leading-10 md:text-[36px] md:leading-[48px] lg:text-[44px] lg:leading-[56px] font-bold tracking-tight">{t.title}</h1>
             <p className="mt-3 max-w-3xl text-sm text-ink-variant">{t.description}</p>
           </div>
           <Card>
@@ -42,22 +42,22 @@ export default function PublicTraining() {
         </section>
 
         <div className="grid items-start gap-4 py-8 lg:grid-cols-2">
-          <Card><h2 className="mb-3 text-xl font-bold"><Tx>{"Schedule"}</Tx></h2><ScheduleList t={t} trainers={data.trainers} /></Card>
+          <Card><h2 className="mb-3 text-lg font-bold"><Tx>{"Schedule"}</Tx></h2><ScheduleList t={t} trainers={data.trainers} /></Card>
           <Card>
-            <h2 className="text-xl font-bold"><Tx>{"Your trainers"}</Tx></h2>
+            <h2 className="text-lg font-bold"><Tx>{"Your trainers"}</Tx></h2>
             {trainers.length ? <div className="mt-3"><TrainerList trainers={trainers} /></div> : <p className="mt-3 text-ink-variant"><Tx>{"To be announced."}</Tx></p>}
             <Button variant="secondary" className="mt-4" onClick={() => setShare(true)}>Share this training</Button>
           </Card>
-          <Card><h2 className="mt-2 text-xl font-bold"><Tx>{"What you will learn"}</Tx></h2>
+          <Card><h2 className="mt-2 text-lg font-bold"><Tx>{"What you will learn"}</Tx></h2>
             <ol className="mt-3 space-y-3">{t.outcomes.map((o, i) => <li key={o} className="flex gap-4"><span className="num">{i + 1}.</span><span>{o}</span></li>)}</ol></Card>
-          <Card><h2 className="mt-2 text-xl font-bold"><Tx>{"Who it is for"}</Tx></h2><p className="mt-3">{t.audience}</p>
+          <Card><h2 className="mt-2 text-lg font-bold"><Tx>{"Who it is for"}</Tx></h2><p className="mt-3">{t.audience}</p>
             {t.allowGroup && <p className="mt-3 text-ink-variant">Groups of {t.discountFrom} or more get {t.discountPct}% off.</p>}</Card>
         </div>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant bg-surface px-4 py-3 pb-safe">
         <div className="mx-auto flex max-w-[1312px] items-center justify-between gap-3">
-          <p className="num min-w-0 text-[15px] font-bold">{etb(t.fee)} <span className="text-ink-variant">per person</span></p>
+          <p className="num min-w-0 text-sm font-bold">{etb(t.fee)} <span className="text-ink-variant">per person</span></p>
           <Button size="lg" disabled={!!reason} onClick={register}>{reason ? 'Closed' : 'Register →'}</Button>
         </div>
       </div>

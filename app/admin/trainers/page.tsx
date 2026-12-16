@@ -24,11 +24,11 @@ export default function Trainers() {
       </div>
       {next && <Card className="mt-4">
         <div className="flex items-start justify-between gap-3"><p className="eyebrow">Next session · {fdate(next.s.date)}</p><Badge tone="ok">Scheduled</Badge></div>
-        <h2 className="mt-2 text-xl font-bold">{next.tr.name}</h2><p className="mt-1.5 text-ink-variant">{next.t.title} · {next.s.venue || next.t.venue}</p>
+        <h2 className="mt-2 text-lg font-bold">{next.tr.name}</h2><p className="mt-1.5 text-ink-variant">{next.t.title} · {next.s.venue || next.t.venue}</p>
         <LinkButton href={`/admin/trainings/${next.t.id}`} variant="secondary" size="sm" className="mt-3">View training</LinkButton>
       </Card>}
       <Card className="mt-4">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="text-lg font-bold">Trainer directory</h2><p className="eyebrow">{list.length} trainers</p><Button size="sm" onClick={() => setEdit({ id: uid('tr'), name: '', title: '', bio: '', phone: '', email: '', modules: [] })}>+ Add trainer</Button></div>
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3"><h2 className="text-base font-bold">Trainer directory</h2><p className="eyebrow">{list.length} trainers</p><Button size="sm" onClick={() => setEdit({ id: uid('tr'), name: '', title: '', bio: '', phone: '', email: '', modules: [] })}>+ Add trainer</Button></div>
         <div className="hidden grid-cols-[1.4fr_1.6fr_1fr_0.8fr] gap-3 rounded-md bg-surface-high px-3 py-2.5 md:grid">{['Trainer', 'Expertise', 'Next session', 'Status'].map(h => <p key={h} className="eyebrow">{h}</p>)}</div>
         {list.length === 0 ? <Empty title="No trainers found" /> : <ul>{list.map(tr => { const n = upcoming(tr.id); return (
           <li key={tr.id} className="border-b border-outline-variant last:border-0"><button onClick={() => setEdit(tr)} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-3 text-left hover:bg-surface-low md:grid-cols-[1.4fr_1.6fr_1fr_0.8fr] md:px-3">

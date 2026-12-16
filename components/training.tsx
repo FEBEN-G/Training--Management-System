@@ -22,11 +22,11 @@ export function TrainingCard({ t, href }: { t: Training; href: string; compact?:
       <div className="relative">
         <Cover t={t} className="h-36 w-full" />
         <span className="absolute left-3 top-3">{mine ? <StatusBadge status={mine.status} /> : <Badge tone={state === 'open' ? 'ok' : state === 'completed' ? 'info' : 'warn'}>{state}</Badge>}</span>
-        <span className="num absolute bottom-3 right-3 rounded-full bg-white px-3 py-1 text-[13px] font-extrabold text-[#16294d]">{etb(t.fee)}</span>
+        <span className="num absolute bottom-3 right-3 rounded-full bg-white px-3 py-1 text-[13px] font-extrabold text-[#0b2f5e]">{etb(t.fee)}</span>
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="truncate text-[13px] font-bold text-primary">{cat}</p>
-        <h3 className="mt-2 text-base leading-6 font-bold">{t.title}</h3>
+        <h3 className="mt-2 text-sm leading-6 font-bold">{t.title}</h3>
         <p className="mt-2 line-clamp-2 text-ink-variant">{t.description}</p>
         <ul className="mt-3 space-y-1.5 text-[13px] font-bold text-ink-variant">
           <li className="flex items-center gap-2"><Calendar aria-hidden className="size-3.5 text-primary" />{fdate(t.startDate)}</li>
@@ -66,15 +66,15 @@ export function ShareTools({ t }: { t: Training }) {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2" role="group" aria-label="Share channel">
-        {channels.concat([{ id: 'website', label: 'Website', href: '', icon: Link2 }]).map(c => <button key={c.id} onClick={() => setSrc(c.id)} aria-pressed={src === c.id} className={cn('h-9 rounded-full border px-3.5 text-[15px] font-semibold', src === c.id ? 'bg-primary text-on-primary border-primary' : 'border-outline-variant text-ink-variant hover:bg-surface-low')}>{c.label}</button>)}
+        {channels.concat([{ id: 'website', label: 'Website', href: '', icon: Link2 }]).map(c => <button key={c.id} onClick={() => setSrc(c.id)} aria-pressed={src === c.id} className={cn('h-9 rounded-full border px-3.5 text-sm font-semibold', src === c.id ? 'bg-primary text-on-primary border-primary' : 'border-outline-variant text-ink-variant hover:bg-surface-low')}>{c.label}</button>)}
       </div>
-      <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-low px-3 py-2"><Link2 className="size-4 shrink-0 text-outline" /><span className="num min-w-0 flex-1 truncate text-[15px]">{url || '…'}</span><CopyButton text={url} /></div>
+      <div className="flex items-center gap-2 rounded-lg border border-outline-variant bg-surface-low px-3 py-2"><Link2 className="size-4 shrink-0 text-outline" /><span className="num min-w-0 flex-1 truncate text-sm">{url || '…'}</span><CopyButton text={url} /></div>
       <div className="grid grid-cols-3 gap-2">
-        {channels.map(c => <a key={c.id} href={c.href} target="_blank" rel="noreferrer" className="flex h-16 flex-col items-center justify-center gap-1 rounded-lg border border-outline-variant text-[15px] font-semibold text-primary hover:bg-surface-low"><c.icon className="size-5" />{c.label}</a>)}
+        {channels.map(c => <a key={c.id} href={c.href} target="_blank" rel="noreferrer" className="flex h-16 flex-col items-center justify-center gap-1 rounded-lg border border-outline-variant text-sm font-semibold text-primary hover:bg-surface-low"><c.icon className="size-5" />{c.label}</a>)}
       </div>
       <div className="flex items-center gap-4 rounded-lg bg-surface-low p-3">
         <QR value={url} size={104} />
-        <div className="text-[15px] text-ink-variant"><p className="font-bold text-ink"><Tx>{"QR code for posters"}</Tx></p><p className="mt-0.5">Scanning opens this training with the {src} source recorded, so you can see which channel brings registrations.</p><Button size="sm" variant="secondary" className="mt-2" icon={<Download className="size-4" />} onClick={() => toast('QR code saved (demo)', 'info')}>Download PNG</Button></div>
+        <div className="text-sm text-ink-variant"><p className="font-bold text-ink"><Tx>{"QR code for posters"}</Tx></p><p className="mt-0.5">Scanning opens this training with the {src} source recorded, so you can see which channel brings registrations.</p><Button size="sm" variant="secondary" className="mt-2" icon={<Download className="size-4" />} onClick={() => toast('QR code saved (demo)', 'info')}>Download PNG</Button></div>
       </div>
     </div>
   );
@@ -95,8 +95,8 @@ export function ScheduleList({ t, trainers }: { t: Training; trainers: Trainer[]
     <ol className="divide-y divide-outline-variant/70 rounded-xl border border-outline-variant bg-surface">
       {t.sessions.map(s => (
         <li key={s.id} className="flex gap-3 p-3.5">
-          <div className="flex size-12 shrink-0 flex-col items-center justify-center rounded-lg bg-surface-mid text-primary"><span className="num text-xs uppercase font-bold">{new Date(s.date + 'T12:00').toLocaleString('en', { month: 'short' })}</span><span className="num text-lg font-bold leading-5">{new Date(s.date + 'T12:00').getDate()}</span></div>
-          <div className="min-w-0"><p className="font-semibold text-ink">Session {s.no}: {s.topic}</p><p className="text-[15px] text-ink-variant num">{s.start}–{s.end} · <span className="font-body">{trainers.find(x => x.id === s.trainerId)?.name ?? 'Trainer to be confirmed'}</span></p></div>
+          <div className="flex size-12 shrink-0 flex-col items-center justify-center rounded-lg bg-surface-mid text-primary"><span className="num text-xs uppercase font-bold">{new Date(s.date + 'T12:00').toLocaleString('en', { month: 'short' })}</span><span className="num text-base font-bold leading-5">{new Date(s.date + 'T12:00').getDate()}</span></div>
+          <div className="min-w-0"><p className="font-semibold text-ink">Session {s.no}: {s.topic}</p><p className="text-sm text-ink-variant num">{s.start}–{s.end} · <span className="font-body">{trainers.find(x => x.id === s.trainerId)?.name ?? 'Trainer to be confirmed'}</span></p></div>
         </li>
       ))}
     </ol>
@@ -104,7 +104,7 @@ export function ScheduleList({ t, trainers }: { t: Training; trainers: Trainer[]
 }
 
 export function TrainerList({ trainers }: { trainers: Trainer[] }) {
-  return <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{trainers.map(tr => <Card key={tr.id} className="flex gap-3"><span className="size-12 shrink-0 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-bold font-headline">{tr.name.replace(/^(Dr\.|Ato|W\/ro)\s/, '').split(' ').map(w => w[0]).slice(0, 2).join('')}</span><div className="min-w-0"><p className="font-bold">{tr.name}</p><p className="text-[15px] text-secondary font-semibold">{tr.title}</p><p className="mt-1 text-[15px] text-ink-variant line-clamp-3">{tr.bio}</p></div></Card>)}</div>;
+  return <div className="grid gap-3 grid-cols-[repeat(auto-fill,minmax(260px,1fr))]">{trainers.map(tr => <Card key={tr.id} className="flex gap-3"><span className="size-12 shrink-0 rounded-full bg-primary-container text-on-primary-container inline-flex items-center justify-center font-bold font-headline">{tr.name.replace(/^(Dr\.|Ato|W\/ro)\s/, '').split(' ').map(w => w[0]).slice(0, 2).join('')}</span><div className="min-w-0"><p className="font-bold">{tr.name}</p><p className="text-sm text-secondary font-semibold">{tr.title}</p><p className="mt-1 text-sm text-ink-variant line-clamp-3">{tr.bio}</p></div></Card>)}</div>;
 }
 
 export function ShareButton({ t, size = 'md' }: { t: Training; size?: 'sm' | 'md' }) {

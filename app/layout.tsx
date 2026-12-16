@@ -10,7 +10,7 @@ export const metadata: Metadata = {
   title: { default: 'DBH Training Hub', template: '%s — DBH Training Hub' },
   description: 'Register, pay and certify with DBH Training and Research Development PLC. Developing Business Hallmark.',
 };
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#3d66ab' };
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, themeColor: '#0a6cd6' };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

@@ -26,7 +26,7 @@ export default function SignUp() {
   };
   return (
     <div>
-      <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Create an account."}</Tx></h1>
+      <h1 className="text-[24px] leading-9 md:text-[28px] md:leading-11 font-bold"><Tx>{"Create an account."}</Tx></h1>
       <p className="mt-2 text-ink-variant"><Tx>{"One account for training registration, feedback, and certificates."}</Tx></p>
       <form onSubmit={submit} className="mt-6 space-y-4" noValidate>
         {top && <Banner tone="bad" action={<Link href="/signin" className="font-semibold underline"><Tx>{"Go to sign in"}</Tx></Link>}>{top}</Banner>}
@@ -39,7 +39,7 @@ export default function SignUp() {
           <Input id="pw" type="password" autoComplete="new-password" value={f.pw} onChange={set('pw')} error={!!errs.pw} />
           {f.pw && <div className="mt-2 flex items-center gap-2"><div className="flex flex-1 gap-1">{[1, 2, 3, 4].map(i => <span key={i} className={cn('h-1.5 flex-1 rounded-full', i <= score ? (score <= 1 ? 'bg-error' : score <= 2 ? 'bg-warning' : 'bg-success') : 'bg-surface-high')} />)}</div><span className="text-sm text-ink-variant w-14">{['Too short', 'Weak', 'Fair', 'Good', 'Strong'][score]}</span></div>}
         </Field>
-        <div><Checkbox checked={agree} onChange={setAgree} label={<>I agree to the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('terms'); }}>terms</button> and the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('privacy'); }}>privacy notice</button>.</>} />{errs.agree && <p className="text-[15px] text-error" role="alert">{errs.agree}</p>}</div>
+        <div><Checkbox checked={agree} onChange={setAgree} label={<>I agree to the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('terms'); }}>terms</button> and the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('privacy'); }}>privacy notice</button>.</>} />{errs.agree && <p className="text-sm text-error" role="alert">{errs.agree}</p>}</div>
         <Button type="submit" size="lg" loading={busy}>Create account →</Button>
       </form>
       <Modal open={!!doc} onClose={() => setDoc(null)} title={doc === 'terms' ? 'Terms' : 'Privacy notice'} footer={<Button onClick={() => setDoc(null)}>Close</Button>}>

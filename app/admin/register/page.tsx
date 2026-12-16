@@ -43,14 +43,14 @@ export default function RegisterOnBehalf() {
     <div>
       <PageHeader title="Register someone" sub="Record an offline registration for a trainee." />
       <div className="grid items-start gap-4 xl:grid-cols-2">
-        <Card className="space-y-4"><h2 className="text-lg font-bold">Trainee details</h2>
+        <Card className="space-y-4"><h2 className="text-base font-bold">Trainee details</h2>
           <Segmented value={mode} onChange={v => { setMode(v); setErrs({}); }} options={[{ value: 'existing', label: 'Existing trainee' }, { value: 'new', label: 'New trainee', icon: <UserPlus className="size-4" /> }]} className="w-full sm:w-96" />
           {mode === 'existing' ? (
             <Field label="Search by name, email or phone" error={errs.user}>
-              {picked ? <div className="flex items-center gap-3 rounded-lg border border-primary bg-surface-low p-3"><Avatar name={picked.name} /><div className="min-w-0 flex-1"><p className="font-bold">{picked.name}</p><p className="truncate text-[15px] text-ink-variant">{picked.email}</p></div><Button size="sm" variant="secondary" onClick={() => setUidSel('')}>Change</Button></div> : <>
+              {picked ? <div className="flex items-center gap-3 rounded-lg border border-primary bg-surface-low p-3"><Avatar name={picked.name} /><div className="min-w-0 flex-1"><p className="font-bold">{picked.name}</p><p className="truncate text-sm text-ink-variant">{picked.email}</p></div><Button size="sm" variant="secondary" onClick={() => setUidSel('')}>Change</Button></div> : <>
                 <div className="relative"><Search className="absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-outline" /><Input className="pl-10" value={q} onChange={e => setQ(e.target.value)} placeholder="Start typing…" /></div>
-                {matches.length > 0 && <ul className="mt-2 divide-y divide-outline-variant/70 rounded-lg border border-outline-variant bg-surface">{matches.map(u => <li key={u.id}><button className="flex w-full items-center gap-3 p-3 text-left hover:bg-surface-low" onClick={() => { setUidSel(u.id); setQ(''); }}><Avatar name={u.name} size={36} /><span className="min-w-0"><span className="block font-semibold">{u.name}</span><span className="block truncate text-[15px] text-ink-variant">{u.email}</span></span></button></li>)}</ul>}
-                {q.length >= 2 && matches.length === 0 && <p className="mt-2 text-[15px] text-ink-variant">No match. Switch to “New trainee”.</p>}</>}
+                {matches.length > 0 && <ul className="mt-2 divide-y divide-outline-variant/70 rounded-lg border border-outline-variant bg-surface">{matches.map(u => <li key={u.id}><button className="flex w-full items-center gap-3 p-3 text-left hover:bg-surface-low" onClick={() => { setUidSel(u.id); setQ(''); }}><Avatar name={u.name} size={36} /><span className="min-w-0"><span className="block font-semibold">{u.name}</span><span className="block truncate text-sm text-ink-variant">{u.email}</span></span></button></li>)}</ul>}
+                {q.length >= 2 && matches.length === 0 && <p className="mt-2 text-sm text-ink-variant">No match. Switch to “New trainee”.</p>}</>}
             </Field>
           ) : (
             <div className="space-y-4"><Banner tone="info">We create the account and email a temporary password. The trainee must change it at first sign in.</Banner>
@@ -58,7 +58,7 @@ export default function RegisterOnBehalf() {
               <div className="grid gap-4 sm:grid-cols-2"><Field label="Email" required error={errs.email}><Input type="email" value={nu.email} onChange={e => setNu({ ...nu, email: e.target.value })} error={!!errs.email} /></Field><Field label="Mobile" required error={errs.phone}><Input className="num" inputMode="tel" value={nu.phone} onChange={e => setNu({ ...nu, phone: e.target.value })} error={!!errs.phone} /></Field></div></div>)}
         </Card>
 
-        <Card className="space-y-4"><h2 className="text-lg font-bold">Training and payment</h2>
+        <Card className="space-y-4"><h2 className="text-base font-bold">Training and payment</h2>
           <Field label="Training" required error={errs.t}><Select value={tid} onChange={e => { setTid(e.target.value); setAnswers({}); }} error={!!errs.t}><option value="">Select…</option>{open.map(x => <option key={x.id} value={x.id}>{x.title} · {etb(x.fee)} · {seatsLeft(data, x)} seats</option>)}</Select></Field>
           {t && t.form.length > 0 && <DynamicForm fields={t.form} answers={answers} onChange={setAnswers} errors={errs} />}
 

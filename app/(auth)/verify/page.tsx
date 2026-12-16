@@ -10,14 +10,14 @@ export default function Verify() {
   useEffect(() => { if (cool <= 0) return; const t = setTimeout(() => setCool(cool - 1), 1000); return () => clearTimeout(t); }, [cool]);
   if (me?.emailVerified) return (
     <div>
-      <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Email verified."}</Tx></h1>
+      <h1 className="text-[24px] leading-9 md:text-[28px] md:leading-11 font-bold"><Tx>{"Email verified."}</Tx></h1>
       <p className="mt-2 text-ink-variant"><Tx>{"Your email is confirmed and you can register for trainings."}</Tx></p>
       <LinkButton href="/app" size="lg" className="mt-5">Browse trainings →</LinkButton>
     </div>
   );
   return (
     <div>
-      <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Check your inbox."}</Tx></h1>
+      <h1 className="text-[24px] leading-9 md:text-[28px] md:leading-11 font-bold"><Tx>{"Check your inbox."}</Tx></h1>
       <p className="mt-2 text-ink-variant">Use the link sent to <b className="text-ink">{me?.email ?? 'your email'}</b> to verify your DBH account. The link expires after 24 hours.</p>
       <div className="mt-5 rounded-lg border border-outline-variant p-3.5"><p className="text-sm font-bold"><Tx>{"Check your inbox"}</Tx></p><p className="mt-1.5 text-ink-variant"><Tx>{"Can’t find it? Check your spam folder or send it again."}</Tx></p></div>
       <div className="mt-5 flex flex-wrap gap-2">

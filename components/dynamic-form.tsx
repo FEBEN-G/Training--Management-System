@@ -61,10 +61,10 @@ export function FileBox({ name, onPick, error, readOnly, hint = 'PDF, JPG or PNG
         <div className="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-low p-3"><span className="size-10 inline-flex items-center justify-center rounded-lg bg-surface-mid text-primary"><FileText className="size-5" /></span><span className="min-w-0 flex-1 truncate font-semibold">{name}</span>{!readOnly && <button type="button" aria-label="Remove file" onClick={() => onPick('')} className="size-9 rounded-full hover:bg-surface-mid inline-flex items-center justify-center"><X className="size-4" /></button>}</div>
       ) : (
         <button type="button" disabled={readOnly} onClick={() => ref.current?.click()} onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); pick(e.dataTransfer.files?.[0]); }} className={cn('flex w-full flex-col items-center gap-1.5 rounded-lg border-2 border-dashed px-4 py-6 text-center transition-colors hover:bg-surface-low', error ? 'border-error' : 'border-outline-variant')}>
-          <Upload className="size-6 text-primary" /><span className="font-semibold text-primary">Tap to upload</span><span className="text-[15px] text-ink-variant">{hint}</span>
+          <Upload className="size-6 text-primary" /><span className="font-semibold text-primary">Tap to upload</span><span className="text-sm text-ink-variant">{hint}</span>
         </button>
       )}
-      {bad && !onError && <p className="mt-1.5 text-[15px] text-error" role="alert">{bad}</p>}
+      {bad && !onError && <p className="mt-1.5 text-sm text-error" role="alert">{bad}</p>}
     </div>
   );
 }

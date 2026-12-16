@@ -27,11 +27,11 @@ export default function Catalog() {
   const clear = () => { setQ(''); setCat('all'); setMode('all'); setSort('start'); p.setPage(1); };
   return (
     <div>
-      <div className="relative mb-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#4c77bb] to-[#16294d] p-5 text-[#fff] shadow-lift md:flex md:items-center md:gap-6 md:p-8">
+      <div className="relative mb-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#0a6cd6] to-[#0b2f5e] p-5 text-[#fff] shadow-lift md:flex md:items-center md:gap-6 md:p-8">
         <div className="relative min-w-0 flex-1">
-          <p className="text-sm font-bold text-[#dbe7ff]"><Tx>{"Welcome back"}</Tx>, {me?.name.split(' ')[0]}</p>
-          <h1 className="mt-1 text-2xl font-extrabold md:text-[32px] md:leading-10"><Tx>{"Training catalog"}</Tx></h1>
-          <p className="mt-2 max-w-md text-[#dbe7ff]"><Tx>{"Explore upcoming cohorts and reserve your place."}</Tx></p>
+          <p className="text-sm font-bold text-[#dcecff]"><Tx>{"Welcome back"}</Tx>, {me?.name.split(' ')[0]}</p>
+          <h1 className="mt-1 text-xl font-extrabold md:text-[26px] md:leading-10"><Tx>{"Training catalog"}</Tx></h1>
+          <p className="mt-2 max-w-md text-[#dcecff]"><Tx>{"Explore upcoming cohorts and reserve your place."}</Tx></p>
           <div className="mt-4 flex flex-wrap gap-2">{([[ClipboardList, '/app/registrations', 'My registrations'], [Award, '/app/certificates', 'Certificates']] as const).map(([I, href, label]) => <Link key={href} href={href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-white/15 px-3.5 text-sm font-bold hover:bg-white/25"><I aria-hidden className="size-4" /><Tx>{label}</Tx></Link>)}</div>
         </div>
         <div className="hidden w-[260px] shrink-0 md:block"><ClassroomArt /></div>
