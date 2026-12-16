@@ -15,7 +15,7 @@ export const cn = (...a: (string | false | null | undefined)[]) => a.filter(Bool
 type BtnProps = { variant?: 'primary' | 'secondary' | 'tonal' | 'ghost' | 'danger' | 'success'; size?: 'sm' | 'md' | 'lg'; full?: boolean; icon?: React.ReactNode; loading?: boolean } & React.ButtonHTMLAttributes<HTMLButtonElement>;
 const btnClass = (variant: string, size: string, full?: boolean) => cn(
   'inline-flex items-center justify-center gap-2 rounded-lg border font-bold transition-all duration-150 active:scale-[0.97] select-none disabled:opacity-40 disabled:pointer-events-none whitespace-nowrap',
-  size === 'sm' ? 'h-9 px-3 text-xs' : size === 'lg' ? 'h-11 px-5 text-[13px]' : 'h-10 px-3.5 text-xs',
+  size === 'sm' ? 'h-9 px-3 text-sm' : size === 'lg' ? 'h-11 px-5 text-[15px]' : 'h-10 px-3.5 text-sm',
   full && 'w-full',
   (variant === 'primary' || variant === 'success') && 'border-primary bg-primary text-on-primary shadow-[0_6px_16px_-6px_var(--color-primary)] hover:-translate-y-0.5 hover:brightness-110',
   variant === 'secondary' && 'border-outline-variant bg-surface text-ink hover:border-primary hover:text-primary',
@@ -40,7 +40,7 @@ const DOTS = { ok: 'bg-success', warn: 'bg-warning', bad: 'bg-error', info: 'bg-
 const PILL = { ok: 'bg-success-container text-on-success-container', warn: 'bg-warning-container text-on-warning-container', bad: 'bg-error-container text-on-error-container', info: 'bg-info-container text-on-info-container', neutral: 'bg-surface-mid text-ink-variant' };
 export function Badge({ tone = 'neutral', children, className }: { tone?: keyof typeof DOTS; children: React.ReactNode; className?: string }) {
   const tx = useTx();
-  return <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-bold whitespace-nowrap', PILL[tone], className)}><span className={cn('size-1.5 shrink-0 rounded-full', DOTS[tone])} /><span className="inline-block first-letter:uppercase">{tx(children)}</span></span>;
+  return <span className={cn('inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-bold whitespace-nowrap', PILL[tone], className)}><span className={cn('size-1.5 shrink-0 rounded-full', DOTS[tone])} /><span className="inline-block first-letter:uppercase">{tx(children)}</span></span>;
 }
 const STATUS_TEXT: Record<string, string> = { pending: 'Pending', approved: 'Approved', rejected: 'Rejected', correction: 'Fix required', cancelled: 'Cancelled', open: 'Open', draft: 'Draft', closed: 'Closed', completed: 'Completed', valid: 'Verified', revoked: 'Revoked', sent: 'Sent', delivered: 'Delivered', failed: 'Failed' };
 export function StatusBadge({ status }: { status: string }) {
@@ -58,10 +58,10 @@ export function SectionTitle({ title, action, sub }: { title: string; sub?: stri
 export function PageHeader({ title, sub, actions, back }: { title: string; sub?: string; actions?: React.ReactNode; back?: { href: string; label: string } }) {
   const tx = useTx();
   return (
-    <div className="mb-6 md:mb-8">
-      {back && <Link href={back.href} className="mb-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-3 text-xs font-bold text-ink-variant hover:border-primary hover:text-primary">← {tx(back.label)}</Link>}
+    <div className="mb-6 border-b border-outline-variant pb-5 md:mb-8 md:pb-6">
+      {back && <Link href={back.href} className="mb-3 inline-flex h-8 items-center gap-1.5 rounded-full border border-outline-variant bg-surface px-3 text-sm font-bold text-ink-variant hover:border-primary hover:text-primary">← {tx(back.label)}</Link>}
       <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-        <div className="min-w-0"><h1 className="text-[26px] leading-9 md:text-[34px] md:leading-[44px] font-extrabold text-ink">{tx(title)}</h1>{sub && <p className="mt-1.5 text-ink-variant text-[13px] md:text-sm">{tx(sub)}</p>}</div>
+        <div className="min-w-0"><h1 className="text-[26px] leading-9 md:text-[32px] md:leading-10 font-bold text-ink">{tx(title)}</h1>{sub && <p className="mt-1.5 text-ink-variant text-[15px] md:text-sm">{tx(sub)}</p>}</div>
         {actions && <div className="flex flex-wrap gap-2 shrink-0">{actions}</div>}
       </div>
     </div>
@@ -92,22 +92,22 @@ export function Field({ label, help, error, required, children, htmlFor }: { lab
     <div className="space-y-1.5">
       <label htmlFor={htmlFor} className="eyebrow block">{tx(label)}{required && <span className="text-error"> *</span>}</label>
       {children}
-      {error ? <p className="text-[13px] text-error flex items-center gap-1" role="alert"><CircleAlert className="size-3.5" />{tx(error)}</p> : help ? <p className="text-[13px] text-ink-variant">{tx(help)}</p> : null}
+      {error ? <p className="text-[15px] text-error flex items-center gap-1" role="alert"><CircleAlert className="size-3.5" />{tx(error)}</p> : help ? <p className="text-[15px] text-ink-variant">{tx(help)}</p> : null}
     </div>
   );
 }
-const inputBase = 'w-full rounded-lg border bg-surface px-3.5 text-base md:text-[13px] text-ink placeholder:text-outline transition-colors focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:bg-surface-low disabled:text-ink-variant';
-export const Input = ({ error, className, ...p }: React.InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) => <input {...p} className={cn(inputBase, 'h-11', error ? 'border-error' : 'border-outline-variant', className)} />;
-export const Textarea = ({ error, className, ...p }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { error?: boolean }) => <textarea {...p} className={cn(inputBase, 'py-2.5 min-h-24', error ? 'border-error' : 'border-outline-variant', className)} />;
-export const Select = ({ error, className, children, ...p }: React.SelectHTMLAttributes<HTMLSelectElement> & { error?: boolean }) => <select {...p} className={cn(inputBase, 'h-11 pr-8', error ? 'border-error' : 'border-outline-variant', className)}>{children}</select>;
+const inputBase = 'w-full rounded-lg border bg-surface px-3.5 text-base md:text-[15px] text-ink placeholder:text-outline transition-colors focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary/15 disabled:bg-surface-low disabled:text-ink-variant';
+export const Input = ({ error, className, ...p }: React.InputHTMLAttributes<HTMLInputElement> & { error?: boolean }) => <input {...p} className={cn(inputBase, 'h-11', error ? 'border-error' : 'border-field', className)} />;
+export const Textarea = ({ error, className, ...p }: React.TextareaHTMLAttributes<HTMLTextAreaElement> & { error?: boolean }) => <textarea {...p} className={cn(inputBase, 'py-2.5 min-h-24', error ? 'border-error' : 'border-field', className)} />;
+export const Select = ({ error, className, children, ...p }: React.SelectHTMLAttributes<HTMLSelectElement> & { error?: boolean }) => <select {...p} className={cn(inputBase, 'h-11 pr-8', error ? 'border-error' : 'border-field', className)}>{children}</select>;
 export function SearchInput({ value, onChange, placeholder = 'Search', className }: { value: string; onChange: (v: string) => void; placeholder?: string; className?: string }) {
-  return <div className={cn('relative', className)}><Search className="size-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none" /><input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className={cn(inputBase, 'h-11 pl-10 border-outline-variant')} /></div>;
+  return <div className={cn('relative', className)}><Search className="size-4.5 absolute left-3.5 top-1/2 -translate-y-1/2 text-outline pointer-events-none" /><input type="search" value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} aria-label={placeholder} className={cn(inputBase, 'h-11 pl-10 border-field')} /></div>;
 }
 export function Toggle({ checked, onChange, label, sub }: { checked: boolean; onChange: (v: boolean) => void; label: string; sub?: string }) {
   const tx = useTx();
   return (
     <button type="button" role="switch" aria-checked={checked} onClick={() => onChange(!checked)} className="flex w-full items-center justify-between gap-4 text-left min-h-11 py-1">
-      <span><span className="block font-semibold text-ink">{tx(label)}</span>{sub && <span className="block text-[13px] text-ink-variant">{tx(sub)}</span>}</span>
+      <span><span className="block font-semibold text-ink">{tx(label)}</span>{sub && <span className="block text-[15px] text-ink-variant">{tx(sub)}</span>}</span>
       <span className={cn('relative h-7 w-12 shrink-0 rounded-full transition-colors', checked ? 'bg-primary' : 'bg-surface-highest')}><span className={cn('absolute top-0.5 size-6 rounded-full bg-surface border border-outline transition-all', checked ? 'left-[22px]' : 'left-0.5')} /></span>
     </button>
   );
@@ -123,16 +123,16 @@ export function Checkbox({ checked, onChange, label }: { checked: boolean; onCha
 }
 export function Segmented<T extends string>({ value, onChange, options, className }: { value: T; onChange: (v: T) => void; options: { value: T; label: string; icon?: React.ReactNode }[]; className?: string }) {
   return (
-    <div role="tablist" className={cn('inline-grid auto-cols-fr grid-flow-col rounded-lg border border-outline-variant p-1 gap-1', className)}>
-      {options.map(o => <button key={o.value} role="tab" aria-selected={value === o.value} onClick={() => onChange(o.value)} className={cn('h-9 px-3 rounded-md text-xs font-bold inline-flex items-center justify-center gap-1.5 transition-colors', value === o.value ? 'bg-primary text-on-primary' : 'text-ink-variant hover:text-ink')}>{o.icon}{o.label}</button>)}
+    <div role="tablist" className={cn('inline-grid auto-cols-fr grid-flow-col gap-1 rounded-lg border border-field bg-surface p-1', className)}>
+      {options.map(o => <button key={o.value} role="tab" aria-selected={value === o.value} onClick={() => onChange(o.value)} className={cn('inline-flex h-9 items-center justify-center gap-1.5 rounded-md px-3 text-sm font-semibold transition-colors', value === o.value ? 'bg-primary text-on-primary' : 'text-ink-variant hover:text-ink')}>{o.icon}{o.label}</button>)}
     </div>
   );
 }
 export function Tabs({ tabs, value, onChange }: { tabs: { id: string; label: string; badge?: string | number }[]; value: string; onChange: (id: string) => void }) {
   const tx = useTx();
   return (
-    <div role="tablist" className="flex flex-wrap gap-1.5 rounded-xl border border-outline-variant bg-surface p-1.5 shadow-card">
-      {tabs.map(t => <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)} className={cn('h-9 shrink-0 rounded-lg border px-3.5 text-xs font-bold transition-colors inline-flex items-center gap-2', value === t.id ? 'border-primary bg-primary text-on-primary' : 'border-transparent text-ink-variant hover:bg-surface-mid hover:text-ink')}>{tx(t.label)}{t.badge !== undefined && <span className="opacity-60">{t.badge}</span>}</button>)}
+    <div role="tablist" className="no-scrollbar flex gap-1 overflow-x-auto border-b border-outline-variant">
+      {tabs.map(t => <button key={t.id} role="tab" aria-selected={value === t.id} onClick={() => onChange(t.id)} className={cn('-mb-px inline-flex h-11 shrink-0 items-center gap-2 border-b-2 px-3.5 text-sm font-semibold transition-colors', value === t.id ? 'border-primary text-primary' : 'border-transparent text-ink-variant hover:border-field hover:text-ink')}>{tx(t.label)}{t.badge !== undefined && <span className={cn('num rounded-full px-1.5 text-xs', value === t.id ? 'bg-primary-container' : 'bg-surface-mid')}>{t.badge}</span>}</button>)}
     </div>
   );
 }
@@ -140,7 +140,7 @@ export function Chips<T extends string>({ value, onChange, options }: { value: T
   const tx = useTx();
   return (
     <div className="flex gap-1.5 overflow-x-auto no-scrollbar -mx-4 px-4 md:mx-0 md:px-0 py-0.5">
-      {options.map(o => <button key={o.value} onClick={() => onChange(o.value)} aria-pressed={value === o.value} className={cn('h-9 shrink-0 rounded-full border px-4 text-xs font-bold transition-colors', value === o.value ? 'bg-primary text-on-primary border-primary' : 'bg-surface border-outline-variant text-ink-variant hover:border-primary hover:text-primary')}>{tx(o.label)}{o.count !== undefined && <span className="ml-1.5 opacity-60">{o.count}</span>}</button>)}
+      {options.map(o => <button key={o.value} onClick={() => onChange(o.value)} aria-pressed={value === o.value} className={cn('h-9 shrink-0 rounded-full border px-4 text-sm font-bold transition-colors', value === o.value ? 'bg-primary text-on-primary border-primary' : 'bg-surface border-outline-variant text-ink-variant hover:border-primary hover:text-primary')}>{tx(o.label)}{o.count !== undefined && <span className="ml-1.5 opacity-60">{o.count}</span>}</button>)}
     </div>
   );
 }
@@ -192,10 +192,12 @@ export function Avatar({ name, size = 40, className }: { name: string; size?: nu
   const tone = 'border border-outline-variant bg-surface-low text-ink';
   return <span style={{ width: size, height: size, fontSize: size * 0.38 }} className={cn('inline-flex shrink-0 items-center justify-center rounded-lg font-bold', tone, className)} aria-hidden>{initials(name)}</span>;
 }
+/** One bordered box that holds a list page's search and filters. */
+export function Toolbar({ children, className }: { children: React.ReactNode; className?: string }) { return <div className={cn('rounded-xl border border-outline-variant bg-surface p-3 shadow-card md:p-4', className)}>{children}</div>; }
 const STAT_ICONS: [RegExp, LucideIcon][] = [[/application|response|active cohort/i, ClipboardList], [/pending|review time|wait/i, Clock], [/approv|eligible|issued/i, BadgeCheck], [/seat|enrolled|attendance/i, Users], [/rating|score/i, Star], [/revoked|fix/i, RotateCcw], [/rate/i, TrendingUp]];
 export function Stat({ label, value, sub, href }: { label: string; value: React.ReactNode; sub?: string; icon?: React.ReactNode; tone?: 'primary' | 'warn' | 'ok' | 'bad'; href?: string }) {
   const Icon = STAT_ICONS.find(([re]) => re.test(label))?.[1] ?? BarChart3;
-  const body = <><div className="flex items-start justify-between gap-2"><p className="eyebrow">{label}</p><span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary-container text-primary"><Icon className="size-4.5" /></span></div><p className={`mt-1.5 whitespace-nowrap font-extrabold text-ink num ${String(value).length > 6 ? 'text-xl md:text-2xl md:leading-10' : 'text-2xl md:text-[30px] md:leading-10'}`}>{value}</p>{sub && <p className="mt-1 text-xs text-ink-variant">{sub}</p>}</>;
+  const body = <><div className="flex items-center gap-2.5"><span className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-outline-variant text-primary"><Icon aria-hidden className="size-4.5" /></span><p className="min-w-0 text-sm font-semibold text-ink-variant">{label}</p></div><p className={`num mt-3 whitespace-nowrap font-bold text-ink ${String(value).length > 6 ? 'text-xl leading-9 md:text-2xl' : 'text-[30px] leading-9'}`}>{value}</p>{sub && <p className="mt-1 text-[13px] text-ink-variant">{sub}</p>}</>;
   return href ? <Link href={href} className="lift block rounded-xl border border-outline-variant bg-surface p-4 shadow-card">{body}</Link> : <Card>{body}</Card>;
 }
 export function Progress({ value, tone = 'primary', label }: { value: number; tone?: 'primary' | 'ok' | 'warn' | 'bad'; label?: string }) {
@@ -225,10 +227,10 @@ export function Pager({ page, pages, setPage, total, size, setSize, initialSize 
   const admin = usePathname().startsWith('/admin');
   if (!total) return null;
   const from = (page - 1) * size + 1, to = Math.min(total, page * size);
-  const btn = 'size-10 rounded-lg border text-xs font-bold inline-flex items-center justify-center disabled:opacity-30';
+  const btn = 'size-10 rounded-lg border text-sm font-bold inline-flex items-center justify-center disabled:opacity-30';
   return (
     <div className="flex items-center justify-between gap-3 py-4">
-      <div className="flex flex-wrap items-center gap-3"><p className="eyebrow">Showing {from}–{to} of {total}</p>{admin && setSize && <select aria-label="Rows per page" value={size} onChange={e => setSize(Number(e.target.value))} className="h-8 rounded-lg border border-outline-variant bg-surface px-2 text-[11px] font-bold">{[...new Set([initialSize, 25, 50, 100])].map(n => <option key={n} value={n}>{n} per page</option>)}</select>}</div>
+      <div className="flex flex-wrap items-center gap-3"><p className="eyebrow">Showing {from}–{to} of {total}</p>{admin && setSize && <select aria-label="Rows per page" value={size} onChange={e => setSize(Number(e.target.value))} className="h-8 rounded-lg border border-outline-variant bg-surface px-2 text-[13px] font-bold">{[...new Set([initialSize, 25, 50, 100])].map(n => <option key={n} value={n}>{n} per page</option>)}</select>}</div>
       <div className="flex items-center gap-1.5">
         <button aria-label="Previous page" className={cn(btn, 'border-transparent hover:border-outline-variant')} disabled={page <= 1} onClick={() => setPage(page - 1)}>‹</button>
         {admin ? Array.from({ length: pages }, (_, i) => i + 1).filter(n => Math.abs(n - page) < 3).map(n => <button key={n} aria-current={n === page ? 'page' : undefined} onClick={() => setPage(n)} className={cn(btn, 'num', n === page ? 'border-primary bg-primary text-on-primary' : 'border-outline-variant')}>{n}</button>) : <span className={cn(btn, 'border-ink num')}>{page}</span>}
@@ -237,9 +239,9 @@ export function Pager({ page, pages, setPage, total, size, setSize, initialSize 
     </div>
   );
 }
-export function Th({ children, className }: { children?: React.ReactNode; className?: string }) { return <th className={cn('px-3.5 py-2.5 text-left text-[11px] font-bold uppercase text-ink-variant bg-surface-high first:rounded-l-md last:rounded-r-md', className)}>{children}</th>; }
-export function Td({ children, className }: { children?: React.ReactNode; className?: string }) { return <td className={cn('border-b border-outline-variant px-3.5 py-3 align-middle', className)}>{children}</td>; }
-export function Table({ children }: { children: React.ReactNode }) { return <div className="overflow-x-auto rounded-lg border border-outline-variant bg-surface p-4"><table className="w-full border-separate border-spacing-0 text-xs">{children}</table></div>; }
+export function Th({ children, className }: { children?: React.ReactNode; className?: string }) { return <th className={cn('border-b border-outline-variant bg-surface-low px-5 py-3 text-left text-[13px] font-semibold text-ink-variant whitespace-nowrap', className)}>{children}</th>; }
+export function Td({ children, className }: { children?: React.ReactNode; className?: string }) { return <td className={cn('border-b border-outline-variant px-5 py-3.5 align-middle', className)}>{children}</td>; }
+export function Table({ children }: { children: React.ReactNode }) { return <div className="overflow-x-auto rounded-xl border border-outline-variant bg-surface shadow-card"><table className="w-full border-separate border-spacing-0 text-sm [&_tbody_tr:last-child_td]:border-b-0">{children}</table></div>; }
 
 /* Receipt placeholder rendered in-page (no real file in the prototype) */
 export function ReceiptView({ name, amount, reference, bank, data }: { name: string; amount: number; reference: string; bank?: string; data?: string }) {
@@ -249,20 +251,20 @@ export function ReceiptView({ name, amount, reference, bank, data }: { name: str
       {data.startsWith('data:application/pdf') ? <iframe src={data} title={`Receipt ${name}`} className="h-[60dvh] w-full rounded-lg border border-outline-variant bg-white" />
         // eslint-disable-next-line @next/next/no-img-element
         : <img src={data} alt={`Receipt ${name}`} className="mx-auto max-h-[60dvh] w-auto max-w-full rounded-lg border border-outline-variant" />}
-      <div className="flex items-center justify-between gap-3 text-xs text-ink-variant"><span className="truncate">{name}</span><button onClick={openTab} className="shrink-0 font-bold underline">Open in new tab</button></div>
+      <div className="flex items-center justify-between gap-3 text-sm text-ink-variant"><span className="truncate">{name}</span><button onClick={openTab} className="shrink-0 font-bold underline">Open in new tab</button></div>
     </div>
   );
   return (
     <div className="mx-auto w-full max-w-xs rounded-lg border border-outline-variant bg-surface-low p-5 text-[12px] text-ink" aria-label={`Receipt preview ${name}`}>
       <p className="text-center font-bold text-ink">{bank || 'Mobile banking transfer'}</p>
-      <p className="text-center text-xs text-ink-variant mb-3">Transaction receipt</p>
-      <div className="space-y-1.5 num text-xs">
+      <p className="text-center text-sm text-ink-variant mb-3">Transaction receipt</p>
+      <div className="space-y-1.5 num text-sm">
         <div className="flex justify-between"><span className="text-ink-variant">Status</span><b className="text-success">Successful</b></div>
         <div className="flex justify-between"><span className="text-ink-variant">Amount</span><b>ETB {amount.toLocaleString()}.00</b></div>
         <div className="flex justify-between gap-2"><span className="text-ink-variant">Reference</span><b className="break-all text-right">{reference}</b></div>
         <div className="flex justify-between"><span className="text-ink-variant">Beneficiary</span><b>DBH Training PLC</b></div>
       </div>
-      <p className="mt-3 border-t border-dashed border-outline-variant pt-2 text-center text-[11px] text-outline">{name}</p>
+      <p className="mt-3 border-t border-dashed border-outline-variant pt-2 text-center text-[13px] text-outline">{name}</p>
     </div>
   );
 }

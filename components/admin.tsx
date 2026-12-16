@@ -22,14 +22,14 @@ export function ResponsiveTable<T extends { id: string }>({ rows, cols, card, hr
 
 export function HBars({ items, color = 'bg-primary', suffix = '', scale }: { scale?: number; items: { label: string; value: number }[]; color?: string; suffix?: string }) {
   const max = scale ?? Math.max(1, ...items.map(i => i.value));
-  return <ul className="space-y-3">{items.map(i => <li key={i.label}><div className="mb-1 flex justify-between text-[13px]"><span className="font-semibold">{i.label}</span><span className="num text-ink-variant">{i.value}{suffix}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-surface-high"><div className={cn('grow-x h-full rounded-full', color)} style={{ width: `${(i.value / max) * 100}%` }} /></div></li>)}</ul>;
+  return <ul className="space-y-3">{items.map(i => <li key={i.label}><div className="mb-1 flex justify-between text-[15px]"><span className="font-semibold">{i.label}</span><span className="num text-ink-variant">{i.value}{suffix}</span></div><div className="h-1.5 overflow-hidden rounded-full bg-surface-high"><div className={cn('grow-x h-full rounded-full', color)} style={{ width: `${(i.value / max) * 100}%` }} /></div></li>)}</ul>;
 }
 
 export function Columns({ items, height = 140 }: { items: { label: string; value: number }[]; height?: number }) {
   const max = Math.max(1, ...items.map(i => i.value));
   return (
     <div className="flex items-end gap-2" style={{ height: height + 28 }} role="img" aria-label="Bar chart">
-      {items.map(i => <div key={i.label} className="flex flex-1 flex-col items-center justify-end gap-1.5"><span className="num text-xs font-semibold">{i.value}</span><div className="w-full max-w-10 rounded-t-md bg-primary" style={{ height: Math.max(4, (i.value / max) * height) }} /><span className="text-[11px] text-ink-variant">{i.label}</span></div>)}
+      {items.map(i => <div key={i.label} className="flex flex-1 flex-col items-center justify-end gap-1.5"><span className="num text-sm font-semibold">{i.value}</span><div className="w-full max-w-10 rounded-t-md bg-primary" style={{ height: Math.max(4, (i.value / max) * height) }} /><span className="text-[13px] text-ink-variant">{i.label}</span></div>)}
     </div>
   );
 }

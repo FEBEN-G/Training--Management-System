@@ -36,17 +36,13 @@ export default function Dashboard() {
   const areas: Record<string, number> = {}; trainees.forEach(u => { areas[u.region] = (areas[u.region] || 0) + 1; });
   return (
     <div>
-      <div className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#4c77bb] to-[#16294d] p-5 text-[#fff] shadow-lift md:p-8">
-        <span aria-hidden className="absolute -right-10 -top-16 size-56 rounded-full bg-white/10" /><span aria-hidden className="absolute bottom-6 right-10 hidden h-2.5 w-40 rounded bg-white/25 md:block" /><span aria-hidden className="absolute bottom-11 right-24 hidden h-2.5 w-40 rounded bg-white/15 md:block" />
-        <div className="relative">
-          <p className="text-xs font-bold text-[#dbe7ff]">Hello, {me?.name.split(' ')[0]}</p>
-          <h1 className="mt-1 text-2xl font-extrabold md:text-[32px] md:leading-10">Dashboard</h1>
-          <p className="mt-2 text-[#dbe7ff]">{pending.length ? `${pending.length} registration${pending.length === 1 ? ' is' : 's are'} waiting for your decision.` : 'Every registration has a decision. Nice work.'}</p>
-          <div className="mt-5 flex flex-wrap gap-2">{([[ClipboardCheck, '/admin/review', 'Review requests', true], [Plus, '/admin/trainings/new', 'New training', false], [UserPlus, '/admin/register', 'Register someone', false]] as const).map(([I, href, label, solid]) => <Link key={href} href={href} className={`inline-flex h-10 items-center gap-2 rounded-lg px-3.5 text-xs font-bold transition hover:-translate-y-0.5 ${solid ? 'bg-[#fff] text-[#16294d]' : 'bg-white/15 hover:bg-white/25'}`}><I aria-hidden className="size-4" />{label}</Link>)}</div>
-        </div>
+      <div className="mb-6 flex flex-col gap-4 border-b border-outline-variant pb-6 md:flex-row md:items-end md:justify-between">
+        <div className="min-w-0"><h1 className="text-[28px] font-bold leading-9">Hello, {me?.name.split(' ')[0]}</h1>
+          <p className="mt-1 text-ink-variant">{pending.length ? `${pending.length} registration${pending.length === 1 ? ' is' : 's are'} waiting for your decision.` : 'Every registration has a decision. Nice work.'}</p></div>
+        <div className="flex flex-wrap gap-2"><LinkButton href="/admin/register" variant="secondary" icon={<UserPlus className="size-4" />}>Register someone</LinkButton><LinkButton href="/admin/trainings/new" variant="secondary" icon={<Plus className="size-4" />}>New training</LinkButton><LinkButton href="/admin/review" icon={<ClipboardCheck className="size-4" />}>Review requests</LinkButton></div>
       </div>
       <div className="mb-5 flex items-center justify-between gap-3">
-        <p className="eyebrow">December 2026</p>
+        <h2 className="text-lg font-bold">Overview</h2>
         <div className="w-40 shrink-0"><Select aria-label="Time range" value={days} onChange={e => setDays(Number(e.target.value))}><option value={7}>Last 7 days</option><option value={30}>Last 30 days</option><option value={90}>Last 90 days</option></Select></div>
       </div>
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
@@ -59,12 +55,12 @@ export default function Dashboard() {
       <div className="mt-6 grid gap-6 xl:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
         <Card className="min-w-0">
           <div className="flex items-center justify-between gap-3"><h2 className="text-lg font-bold">Registration trend</h2><p className="eyebrow">■ Applications</p></div>
-          <p className="mt-1 text-[11px] text-ink-variant">{weekly ? 'Weekly' : 'Daily'} submissions · last {days} days</p>
+          <p className="mt-1 text-[13px] text-ink-variant">{weekly ? 'Weekly' : 'Daily'} submissions · last {days} days</p>
           <div className="mt-4 flex h-40 items-end gap-[2px] sm:gap-2" role="img" aria-label={`Submissions over the last ${days} days: ${buckets.map(b => b.value).join(', ')}`}>
             {buckets.map((b, i) => <div key={i} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1">
-              {days <= 7 && <span className="num text-[10px] font-bold">{b.value}</span>}
+              {days <= 7 && <span className="num text-xs font-bold">{b.value}</span>}
               <div title={`${b.value}`} className={`grow-y w-full max-w-10 rounded-t-md transition-[filter] hover:brightness-125 ${i === buckets.length - 1 ? 'bg-primary' : 'bg-brand/45'}`} style={{ height: `${Math.max(2, (b.value / max) * 75)}%` }} />
-              <span className="text-[9px] font-bold uppercase">{days > 7 && !weekly && i % 5 !== 0 ? ' ' : b.label}</span>
+              <span className="text-[11px] font-bold uppercase">{days > 7 && !weekly && i % 5 !== 0 ? ' ' : b.label}</span>
             </div>)}
           </div>
         </Card>
@@ -87,7 +83,7 @@ export default function Dashboard() {
           <div className="hidden rounded-lg bg-surface-high px-3.5 py-2.5 md:grid md:grid-cols-[2fr_1.5fr_1.2fr_1fr] md:gap-3"><p className="eyebrow">Applicant</p><p className="eyebrow">Reference</p><p className="eyebrow">Submitted</p><p className="eyebrow">Status</p></div>
           <ul>{pending.slice(0, 5).map(r => { const u = data.users.find(x => x.id === r.userId)!, tr = data.trainings.find(x => x.id === r.trainingId)!; return (
             <li key={r.id} className="border-b border-outline-variant last:border-0"><Link href={`/admin/review/${r.id}`} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-3 hover:bg-surface-low md:grid-cols-[2fr_1.5fr_1.2fr_1fr] md:px-3.5">
-              <span className="min-w-0"><span className="block truncate font-bold">{r.type === 'group' ? r.groupName : u.name}</span><span className="block truncate text-[11px] text-ink-variant">{tr.title}</span></span>
+              <span className="min-w-0"><span className="block truncate font-bold">{r.type === 'group' ? r.groupName : u.name}</span><span className="block truncate text-[13px] text-ink-variant">{tr.title}</span></span>
               <span className="num hidden truncate text-ink-variant md:block">{r.reference || '—'}</span>
               <span className="num hidden text-ink-variant md:block">{fdate(r.submittedAt)}</span>
               <StatusBadge status={r.status} /></Link></li>); })}</ul></>)}
@@ -101,7 +97,7 @@ export default function Dashboard() {
 
       <Insights />
 
-      <Card pad={false} className="mt-6"><h2 className="border-b border-outline-variant px-4 py-3 text-base font-bold">Recent decisions</h2><ul className="divide-y divide-outline-variant">{data.audit.slice(0, 4).map(a => <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3"><div className="min-w-0"><p className="truncate font-bold">{a.target}</p><p className="text-[11px] text-ink-variant">{a.action.replace('.', ' ')} · {a.actor}</p></div><span className="shrink-0 text-[11px] text-ink-variant">{fdate(a.time)}</span></li>)}</ul></Card>
+      <Card pad={false} className="mt-6"><h2 className="border-b border-outline-variant px-4 py-3 text-base font-bold">Recent decisions</h2><ul className="divide-y divide-outline-variant">{data.audit.slice(0, 4).map(a => <li key={a.id} className="flex items-center justify-between gap-3 px-4 py-3"><div className="min-w-0"><p className="truncate font-bold">{a.target}</p><p className="text-[13px] text-ink-variant">{a.action.replace('.', ' ')} · {a.actor}</p></div><span className="shrink-0 text-[13px] text-ink-variant">{fdate(a.time)}</span></li>)}</ul></Card>
     </div>
   );
 }

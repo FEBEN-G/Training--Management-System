@@ -124,7 +124,7 @@ function FormTab({ t, set }: TabP) {
     <div className="grid items-start gap-4 lg:grid-cols-2 xl:grid-cols-3">
       <Card>
         <h2 className="text-lg font-bold">Field library</h2><p className="mt-2 text-ink-variant">Choose a field type to add it to the form.</p>
-        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">{TYPES.map(x => <button key={x.v} onClick={() => add(x.v)} className="h-9 rounded-lg border border-outline-variant px-3 text-xs font-bold hover:border-ink">+ {x.l}</button>)}</div>
+        <div className="mt-3 grid grid-cols-2 gap-2 lg:grid-cols-1">{TYPES.map(x => <button key={x.v} onClick={() => add(x.v)} className="h-9 rounded-lg border border-outline-variant px-3 text-sm font-bold hover:border-ink">+ {x.l}</button>)}</div>
         <p className="eyebrow mb-1.5 mt-4">Templates</p>
         <Select aria-label="Load template" value="" onChange={e => { const tp = data.templates.find(x => x.id === e.target.value); if (tp) { set({ form: tp.fields.map(x => ({ ...x, id: uid('f') })) }); toast('Template loaded'); } }}><option value="">Load a template…</option>{data.templates.map(x => <option key={x.id} value={x.id}>{x.name}</option>)}</Select>
         <Button variant="secondary" size="sm" className="mt-2" disabled={!t.form.length} onClick={() => setTplName(`${t.title || 'Training'} form`)}>Save as template</Button>
@@ -201,7 +201,7 @@ function ScheduleTab({ t, set }: TabP) {
         <Button size="lg" className="mt-3" onClick={() => setEdit({ id: uid('s'), no: t.sessions.length + 1, date: t.startDate, start: '09:00', end: '12:30', topic: '', venue: t.venue, trainerId: t.trainerIds[0] ?? '' })}>+ Add session</Button>
       </Card>
       <Card className="space-y-3"><h3 className="text-lg font-bold">Trainers on this training</h3>
-        <div className="flex flex-wrap gap-2">{trainers.map(tr => { const on = t.trainerIds.includes(tr.id); return <button key={tr.id} aria-pressed={on} onClick={() => set({ trainerIds: on ? t.trainerIds.filter(x => x !== tr.id) : [...t.trainerIds, tr.id] })} className={cn('h-9 rounded-lg border px-3 text-xs font-bold', on ? 'border-primary bg-primary text-on-primary' : 'border-outline-variant text-ink-variant')}>{tr.name}</button>; })}</div></Card>
+        <div className="flex flex-wrap gap-2">{trainers.map(tr => { const on = t.trainerIds.includes(tr.id); return <button key={tr.id} aria-pressed={on} onClick={() => set({ trainerIds: on ? t.trainerIds.filter(x => x !== tr.id) : [...t.trainerIds, tr.id] })} className={cn('h-9 rounded-lg border px-3 text-sm font-bold', on ? 'border-primary bg-primary text-on-primary' : 'border-outline-variant text-ink-variant')}>{tr.name}</button>; })}</div></Card>
       {edit && <SessionModal s={edit} trainerIds={t.trainerIds.length ? t.trainerIds : trainers.map(x => x.id)} onClose={() => setEdit(null)} onSave={save} />}
     </div>
   );
@@ -241,8 +241,8 @@ function MaterialsTab({ t, set }: TabP) {
           </li>)}</ul>
         </div>}
         <div className="rounded-lg border border-dashed border-outline-variant p-4" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); addFiles(e.dataTransfer.files); }}>
-          <p className="text-[13px] font-bold">Drop files here or choose files</p>
-          <p className="mt-2 text-[11px] text-ink-variant">PDF, DOCX, PPTX, XLSX or ZIP · Up to 20 MB each</p>
+          <p className="text-[15px] font-bold">Drop files here or choose files</p>
+          <p className="mt-2 text-[13px] text-ink-variant">PDF, DOCX, PPTX, XLSX or ZIP · Up to 20 MB each</p>
           <input ref={input} type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.xlsx,.zip" className="sr-only" tabIndex={-1} onChange={e => { addFiles(e.target.files); e.target.value = ''; }} />
           <div className="mt-3 flex flex-wrap gap-2"><Button size="sm" variant="secondary" onClick={() => input.current?.click()}>Choose files</Button><Button size="sm" variant="ghost" onClick={() => { setM({ id: uid('m'), title: '', kind: 'link', downloads: 0, visible: true }); setAdd(true); }}>Add a link</Button></div>
         </div>
@@ -322,13 +322,13 @@ function ShareTab({ t, set }: TabP) {
         <h2 className="text-lg font-bold">Share this training</h2><p className="mt-1 text-ink-variant">Anyone with this link sees the public page.</p>
         <p className="eyebrow mb-1.5 mt-3">Public link</p>
         <div className="flex items-center gap-2"><Input className="num" readOnly aria-label="Public link" value={link('website')} /><CopyButton text={link('website')} /></div>
-        <div className="mt-3 flex flex-wrap gap-2">{channels.map(c => <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center rounded-lg border border-outline-variant px-3 text-xs font-bold hover:border-ink">{c.label}</a>)}</div>
+        <div className="mt-3 flex flex-wrap gap-2">{channels.map(c => <a key={c.label} href={c.href} target="_blank" rel="noreferrer" className="inline-flex h-9 items-center rounded-lg border border-outline-variant px-3 text-sm font-bold hover:border-ink">{c.label}</a>)}</div>
         <div className="mt-3 flex flex-wrap items-center gap-4 rounded-lg border border-outline-variant p-4">
           <QR value={link('qr')} size={104} />
           <div><h3 className="text-base font-bold">QR download</h3><p className="mt-1 text-ink-variant">Print the code on an invitation or poster.</p><Button size="sm" variant="secondary" className="mt-3" onClick={() => toast('QR code saved (demo)', 'info')}>Download QR</Button></div>
         </div>
       </Card>
-      <Card className="space-y-3"><h2 className="text-lg font-bold">Page views by source</h2>{total === 0 ? <p className="text-ink-variant">No visits yet.</p> : Object.entries(t.sources).sort((a, b) => b[1] - a[1]).map(([k, v]) => <div key={k}><div className="mb-1 flex justify-between text-[13px]"><span className="font-bold">{k}</span><span className="num text-ink-variant">{v} · {Math.round(v / total * 100)}%</span></div><div className="h-1.5 rounded-full bg-surface-high"><div className="h-full rounded-full bg-primary" style={{ width: `${v / total * 100}%` }} /></div></div>)}</Card>
+      <Card className="space-y-3"><h2 className="text-lg font-bold">Page views by source</h2>{total === 0 ? <p className="text-ink-variant">No visits yet.</p> : Object.entries(t.sources).sort((a, b) => b[1] - a[1]).map(([k, v]) => <div key={k}><div className="mb-1 flex justify-between text-[15px]"><span className="font-bold">{k}</span><span className="num text-ink-variant">{v} · {Math.round(v / total * 100)}%</span></div><div className="h-1.5 rounded-full bg-surface-high"><div className="h-full rounded-full bg-primary" style={{ width: `${v / total * 100}%` }} /></div></div>)}</Card>
       <Card className="space-y-3"><h2 className="text-lg font-bold">Who can see it</h2><Segmented value={t.visibility === 'draft' ? 'public' : t.visibility} onChange={v => set({ visibility: v })} options={[{ value: 'public', label: 'Public' }, { value: 'link', label: 'Link only' }]} className="w-full sm:w-72" /><p className="text-ink-variant">Fee {etb(t.fee)} · registrations close on the deadline.</p></Card>
       <LinkButton href={`/t/${t.slug}`} size="lg">Public site</LinkButton>
     </div>

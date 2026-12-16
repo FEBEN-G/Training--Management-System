@@ -43,7 +43,7 @@ export default function TraineeTraining() {
               t.materials.filter(m => m.visible).length === 0 ? <Empty icon={<FileText className="size-8" />} title="No materials yet" sub="Your trainer will add slides and handouts as sessions happen." /> :
               <ul className="divide-y divide-outline-variant/70 rounded-xl border border-outline-variant bg-surface">{t.materials.filter(m => m.visible).map(m => (
                 <li key={m.id} className="flex items-center gap-3 p-3.5"><span className="inline-flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-mid text-primary">{m.kind === 'link' ? <Video className="size-5" /> : <FileText className="size-5" />}</span>
-                  <div className="min-w-0 flex-1"><p className="truncate font-semibold">{m.title}</p><p className="text-[13px] text-ink-variant">{m.sessionNo ? `Session ${m.sessionNo}` : 'Whole training'}{m.size ? ` · ${m.size}` : ''}</p></div>
+                  <div className="min-w-0 flex-1"><p className="truncate font-semibold">{m.title}</p><p className="text-[15px] text-ink-variant">{m.sessionNo ? `Session ${m.sessionNo}` : 'Whole training'}{m.size ? ` · ${m.size}` : ''}</p></div>
                   <Button size="sm" variant="secondary" icon={m.kind === 'link' ? <Link2 className="size-4" /> : <Download className="size-4" />} onClick={() => { update(d => { const x = d.trainings.find(y => y.id === t.id)!.materials.find(y => y.id === m.id)!; x.downloads++; }); if (m.url) window.open(m.url, '_blank', 'noopener,noreferrer'); else toast(m.kind === 'link' ? 'No link was added yet' : 'File downloads start once the server is connected', 'info'); }}>{m.kind === 'link' ? 'Open' : 'Download'}</Button></li>))}</ul>
             )}
           </div>

@@ -11,8 +11,8 @@ export default function Forgot() {
     <div>
       <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Check your inbox."}</Tx></h1>
       <p className="mt-2 text-ink-variant">If an account exists for <b className="text-ink">{email}</b>, we sent a link to reset your password. It works for 1 hour.</p>
-      <Link href="/reset" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-[13px] font-bold text-on-primary"><Tx>{"Open reset link (demo) →"}</Tx></Link>
-      <div className="mt-5 border-t border-outline-variant pt-4 text-xs font-bold"><button className="hover:underline" onClick={() => setSent(false)}><Tx>{"Try another email"}</Tx></button></div>
+      <Link href="/reset" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-[15px] font-bold text-on-primary"><Tx>{"Open reset link (demo) →"}</Tx></Link>
+      <div className="mt-5 border-t border-outline-variant pt-4 text-sm font-bold"><button className="hover:underline" onClick={() => setSent(false)}><Tx>{"Try another email"}</Tx></button></div>
     </div>
   );
   return (
@@ -24,7 +24,7 @@ export default function Forgot() {
         <Field label="Email address" htmlFor="email"><Input id="email" type="email" inputMode="email" placeholder="name@example.com" value={email} onChange={e => setEmail(e.target.value)} /></Field>
         <Button type="submit" size="lg" loading={busy}>Send reset link →</Button>
       </form>
-      <div className="mt-5 border-t border-outline-variant pt-4 text-xs font-bold"><Link href="/signin" className="hover:underline"><Tx>{"Back to sign in"}</Tx></Link></div>
+      <div className="mt-5 border-t border-outline-variant pt-4 text-sm font-bold"><Link href="/signin" className="hover:underline"><Tx>{"Back to sign in"}</Tx></Link></div>
     </div>
   );
 }

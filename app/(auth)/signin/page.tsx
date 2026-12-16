@@ -34,13 +34,13 @@ export default function SignIn() {
           <div className="relative"><Input id="pw" type={show ? 'text' : 'password'} autoComplete="current-password" value={pw} onChange={e => setPw(e.target.value)} className="pr-12" />
             <button type="button" onClick={() => setShow(!show)} aria-label={show ? 'Hide password' : 'Show password'} className="absolute right-1 top-1/2 -translate-y-1/2 size-10 inline-flex items-center justify-center text-ink-variant">{show ? <EyeOff className="size-5" /> : <Eye className="size-5" />}</button></div>
         </Field>
-        <div className="flex justify-end"><Link href="/forgot" className="text-[13px] font-semibold text-secondary hover:underline"><Tx>{"Forgot password?"}</Tx></Link></div>
+        <div className="flex justify-end"><Link href="/forgot" className="text-[15px] font-semibold text-secondary hover:underline"><Tx>{"Forgot password?"}</Tx></Link></div>
         <Button type="submit" size="lg" loading={busy}>{t('nav.signin', 'Sign in')} →</Button>
       </form>
       <p className="mt-6 text-center text-ink-variant">New to DBH Training Hub? <Link href="/signup" className="font-semibold text-secondary hover:underline"><Tx>{"Create an account"}</Tx></Link></p>
       <div className="mt-8 rounded-xl border border-dashed border-outline-variant p-4">
-        <p className="text-xs font-bold uppercase tracking-wide text-outline"><Tx>{"Try the demo"}</Tx></p>
-        <p className="text-[13px] text-ink-variant mt-1"><Tx>{"Any email from the demo data works with any 8+ character password."}</Tx></p>
+        <p className="text-sm font-bold uppercase tracking-wide text-outline"><Tx>{"Try the demo"}</Tx></p>
+        <p className="text-[15px] text-ink-variant mt-1"><Tx>{"Any email from the demo data works with any 8+ character password."}</Tx></p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <Button variant="secondary" size="sm" onClick={() => { signInAs('u1'); go('trainee'); }}>Trainee demo</Button>
           <Button variant="secondary" size="sm" onClick={() => { signInAs('a1'); go('admin'); }}>Admin demo</Button>

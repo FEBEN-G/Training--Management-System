@@ -4,7 +4,7 @@ import { useMemo } from 'react';
 import { useApp } from '@/lib/providers';
 import { phone as fmtPhone } from '@/lib/format';
 import { findDuplicates } from '@/lib/logic';
-import { Badge, Button, Card, Empty, LinkButton, PageHeader, Pager, SearchInput, Select, usePaged } from '@/components/ui';
+import { Badge, Button, Card, Empty, LinkButton, PageHeader, Pager, SearchInput, Select, Toolbar, usePaged } from '@/components/ui';
 import { ResponsiveTable, downloadCsv } from '@/components/admin';
 import { REGIONS, EDUCATION } from '@/lib/seed';
 
@@ -26,12 +26,13 @@ export default function Trainees() {
   return (
     <div>
       <PageHeader title="Trainees" sub="Find trainee records, registrations and potential duplicates." />
+      <Toolbar>
       <div className="grid gap-3 md:grid-cols-2">
         <div><p className="eyebrow mb-1.5">Search</p><SearchInput value={q} onChange={v => { setQ(v); p.setPage(1); }} placeholder="Name, email or phone" /></div>
         <div><p className="eyebrow mb-1.5">Account status</p><Select aria-label="Account status" value={status} onChange={e => { setStatus(e.target.value); p.setPage(1); }}><option value="all">All statuses</option><option value="active">Active</option><option value="duplicate">Possible duplicate</option><option value="inactive">Deactivated</option></Select></div>
       </div>
       <details className="mt-3">
-        <summary className="cursor-pointer text-[11px] font-bold">More filters</summary>
+        <summary className="cursor-pointer text-[13px] font-bold">More filters</summary>
         <div className="mt-2 grid gap-3 md:grid-cols-3">
           <Select aria-label="Region" value={region} onChange={e => { setRegion(e.target.value); p.setPage(1); }}><option value="all">All regions</option>{REGIONS.map(r => <option key={r}>{r}</option>)}</Select>
           <Select aria-label="Gender" value={gender} onChange={e => { setGender(e.target.value); p.setPage(1); }}><option value="all">All genders</option><option>Female</option><option>Male</option></Select>
@@ -40,6 +41,7 @@ export default function Trainees() {
           <Select aria-label="Training" value={tr} onChange={e => { setTr(e.target.value); p.setPage(1); }}><option value="all">Any training</option>{data.trainings.filter(t => t.status !== 'draft').map(t => <option key={t.id} value={t.id}>{t.title}</option>)}</Select>
         </div>
       </details>
+      </Toolbar>
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="eyebrow">{shown.length} trainee records</p>
         <div className="flex gap-2">
@@ -51,12 +53,12 @@ export default function Trainees() {
         <ResponsiveTable rows={p.slice} href={u => `/admin/trainees/${u.id}`}
           empty={<Card><Empty title="No trainees found" sub="Try different filters." /></Card>}
           cols={[
-            { key: 'n', label: 'Name', render: u => <div><p className="font-bold">{u.name}</p><p className="text-[11px] text-ink-variant">{u.employer || fmtPhone(u.phone)}</p></div> },
+            { key: 'n', label: 'Name', render: u => <div><p className="font-bold">{u.name}</p><p className="text-[13px] text-ink-variant">{u.employer || fmtPhone(u.phone)}</p></div> },
             { key: 'i', label: 'Trainee ID', render: u => <span className="num text-ink-variant">{code(u.id)}</span> },
             { key: 'e', label: 'Email', render: u => <span className="break-all text-ink-variant">{u.email}</span> },
             { key: 's', label: 'Status', render: u => dups.has(u.id) ? <Badge tone="warn">Duplicate</Badge> : <Badge tone="ok">Active</Badge> },
           ]}
-          card={u => <div><div className="flex items-start justify-between gap-2"><p className="min-w-0 truncate font-bold">{u.name}</p>{dups.has(u.id) ? <Badge tone="warn">Duplicate</Badge> : <Badge tone="ok">Active</Badge>}</div><p className="mt-1 truncate text-ink-variant">{u.email}</p><p className="num mt-1 text-[11px] text-ink-variant">{code(u.id)} · {regs(u.id)} trainings · {certs(u.id)} certificates</p></div>} />
+          card={u => <div><div className="flex items-start justify-between gap-2"><p className="min-w-0 truncate font-bold">{u.name}</p>{dups.has(u.id) ? <Badge tone="warn">Duplicate</Badge> : <Badge tone="ok">Active</Badge>}</div><p className="mt-1 truncate text-ink-variant">{u.email}</p><p className="num mt-1 text-[13px] text-ink-variant">{code(u.id)} · {regs(u.id)} trainings · {certs(u.id)} certificates</p></div>} />
         <Pager {...p} />
       </div>
     </div>

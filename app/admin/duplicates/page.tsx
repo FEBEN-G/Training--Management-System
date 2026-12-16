@@ -28,8 +28,8 @@ export default function Duplicates() {
                 <Card key={u.id} className={cn(i === 0 && '!border-ink')}>
                   <p className="eyebrow">{i === 0 ? 'Main account' : 'Duplicate'}</p>
                   <h3 className="mt-3 text-xl font-bold">{u.name}</h3>
-                  <p className="num mt-1 border-b border-outline-variant pb-3 text-[11px] text-ink-variant">{code(u.id)}</p>
-                  <p className="mt-3 break-all text-ink-variant">{u.email}</p><p className="num mt-1.5 text-ink-variant">{fmtPhone(u.phone)}</p><p className="mt-1.5 text-[11px] text-ink-variant">Joined {fdate(u.createdAt)} · {regCount(u.id)} registration(s)</p>
+                  <p className="num mt-1 border-b border-outline-variant pb-3 text-[13px] text-ink-variant">{code(u.id)}</p>
+                  <p className="mt-3 break-all text-ink-variant">{u.email}</p><p className="num mt-1.5 text-ink-variant">{fmtPhone(u.phone)}</p><p className="mt-1.5 text-[13px] text-ink-variant">Joined {fdate(u.createdAt)} · {regCount(u.id)} registration(s)</p>
                   <Button size="sm" className="mt-3" variant={i === 0 ? 'primary' : 'secondary'} aria-pressed={i === 0} onClick={() => setChoice({ ...choice, [p.key]: u.id })}>{i === 0 ? 'Keep as primary' : 'Make primary'}</Button>
                 </Card>))}</div>
               <Card className="mt-4"><p className="eyebrow">Merge summary</p><p className="mt-1.5 text-ink-variant">Registrations and certificates are retained on the primary record. The duplicate account is archived and this decision is written to the audit log.</p></Card>

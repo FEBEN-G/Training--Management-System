@@ -29,10 +29,10 @@ export default function Catalog() {
     <div>
       <div className="relative mb-5 overflow-hidden rounded-2xl bg-gradient-to-br from-[#4c77bb] to-[#16294d] p-5 text-[#fff] shadow-lift md:flex md:items-center md:gap-6 md:p-8">
         <div className="relative min-w-0 flex-1">
-          <p className="text-xs font-bold text-[#dbe7ff]"><Tx>{"Welcome back"}</Tx>, {me?.name.split(' ')[0]}</p>
+          <p className="text-sm font-bold text-[#dbe7ff]"><Tx>{"Welcome back"}</Tx>, {me?.name.split(' ')[0]}</p>
           <h1 className="mt-1 text-2xl font-extrabold md:text-[32px] md:leading-10"><Tx>{"Training catalog"}</Tx></h1>
           <p className="mt-2 max-w-md text-[#dbe7ff]"><Tx>{"Explore upcoming cohorts and reserve your place."}</Tx></p>
-          <div className="mt-4 flex flex-wrap gap-2">{([[ClipboardList, '/app/registrations', 'My registrations'], [Award, '/app/certificates', 'Certificates']] as const).map(([I, href, label]) => <Link key={href} href={href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-white/15 px-3.5 text-xs font-bold hover:bg-white/25"><I aria-hidden className="size-4" /><Tx>{label}</Tx></Link>)}</div>
+          <div className="mt-4 flex flex-wrap gap-2">{([[ClipboardList, '/app/registrations', 'My registrations'], [Award, '/app/certificates', 'Certificates']] as const).map(([I, href, label]) => <Link key={href} href={href} className="inline-flex h-10 items-center gap-2 rounded-lg bg-white/15 px-3.5 text-sm font-bold hover:bg-white/25"><I aria-hidden className="size-4" /><Tx>{label}</Tx></Link>)}</div>
         </div>
         <div className="hidden w-[260px] shrink-0 md:block"><ClassroomArt /></div>
       </div>
@@ -49,7 +49,7 @@ export default function Catalog() {
           </div>
           <p className="eyebrow mb-1.5 mt-4"><Tx>{"Category"}</Tx></p>
           <Chips value={cat} onChange={v => { setCat(v); p.setPage(1); }} options={[{ value: 'all', label: 'All' }, ...cats.map(c => ({ value: c.id, label: c.name }))]} />
-          <button onClick={clear} className="mt-3 text-xs font-bold underline"><Tx>{"Clear filters"}</Tx></button>
+          <button onClick={clear} className="mt-3 text-sm font-bold underline"><Tx>{"Clear filters"}</Tx></button>
         </div>
       )}
       <p className="eyebrow mt-6">{list.length} {list.length === 1 ? 'training' : 'trainings'}</p>

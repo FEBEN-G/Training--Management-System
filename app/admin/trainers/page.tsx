@@ -32,7 +32,7 @@ export default function Trainers() {
         <div className="hidden grid-cols-[1.4fr_1.6fr_1fr_0.8fr] gap-3 rounded-md bg-surface-high px-3 py-2.5 md:grid">{['Trainer', 'Expertise', 'Next session', 'Status'].map(h => <p key={h} className="eyebrow">{h}</p>)}</div>
         {list.length === 0 ? <Empty title="No trainers found" /> : <ul>{list.map(tr => { const n = upcoming(tr.id); return (
           <li key={tr.id} className="border-b border-outline-variant last:border-0"><button onClick={() => setEdit(tr)} className="grid w-full grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-1 py-3 text-left hover:bg-surface-low md:grid-cols-[1.4fr_1.6fr_1fr_0.8fr] md:px-3">
-            <span className="min-w-0"><span className="block truncate font-bold">{tr.name}</span><span className="block truncate text-[11px] text-ink-variant">{trainings(tr.id).length} training(s)</span></span>
+            <span className="min-w-0"><span className="block truncate font-bold">{tr.name}</span><span className="block truncate text-[13px] text-ink-variant">{trainings(tr.id).length} training(s)</span></span>
             <span className="col-start-1 truncate text-ink-variant md:col-start-auto">{tr.modules.join(', ') || tr.title}</span>
             <span className="num col-start-1 text-ink-variant md:col-start-auto">{n ? fdate(n.s.date) : 'Not assigned'}</span>
             <span className="col-start-2 row-start-1 md:col-start-auto md:row-start-auto"><Badge tone="ok">Active</Badge></span></button></li>); })}</ul>}

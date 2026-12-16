@@ -37,18 +37,18 @@ export default function SignUp() {
         </Field>
         <Field label={t('label.password', 'Password')} error={errs.pw} htmlFor="pw">
           <Input id="pw" type="password" autoComplete="new-password" value={f.pw} onChange={set('pw')} error={!!errs.pw} />
-          {f.pw && <div className="mt-2 flex items-center gap-2"><div className="flex flex-1 gap-1">{[1, 2, 3, 4].map(i => <span key={i} className={cn('h-1.5 flex-1 rounded-full', i <= score ? (score <= 1 ? 'bg-error' : score <= 2 ? 'bg-warning' : 'bg-success') : 'bg-surface-high')} />)}</div><span className="text-xs text-ink-variant w-14">{['Too short', 'Weak', 'Fair', 'Good', 'Strong'][score]}</span></div>}
+          {f.pw && <div className="mt-2 flex items-center gap-2"><div className="flex flex-1 gap-1">{[1, 2, 3, 4].map(i => <span key={i} className={cn('h-1.5 flex-1 rounded-full', i <= score ? (score <= 1 ? 'bg-error' : score <= 2 ? 'bg-warning' : 'bg-success') : 'bg-surface-high')} />)}</div><span className="text-sm text-ink-variant w-14">{['Too short', 'Weak', 'Fair', 'Good', 'Strong'][score]}</span></div>}
         </Field>
-        <div><Checkbox checked={agree} onChange={setAgree} label={<>I agree to the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('terms'); }}>terms</button> and the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('privacy'); }}>privacy notice</button>.</>} />{errs.agree && <p className="text-[13px] text-error" role="alert">{errs.agree}</p>}</div>
+        <div><Checkbox checked={agree} onChange={setAgree} label={<>I agree to the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('terms'); }}>terms</button> and the <button type="button" className="font-semibold text-secondary underline" onClick={e => { e.preventDefault(); setDoc('privacy'); }}>privacy notice</button>.</>} />{errs.agree && <p className="text-[15px] text-error" role="alert">{errs.agree}</p>}</div>
         <Button type="submit" size="lg" loading={busy}>Create account →</Button>
       </form>
       <Modal open={!!doc} onClose={() => setDoc(null)} title={doc === 'terms' ? 'Terms' : 'Privacy notice'} footer={<Button onClick={() => setDoc(null)}>Close</Button>}>
         <ul className="list-disc space-y-2 pl-4">{(doc === 'terms'
           ? ['Give true details. Your name is printed on your certificate.', 'Your seat is confirmed only after your payment is checked.', 'A certificate is given when the attendance and results rules are met.']
           : ['DBH keeps your contact details, registrations, receipts and results to run your training.', 'Only you and DBH training staff can see them.', 'Anyone with your certificate code sees your name, the training and its dates only.', 'You can ask for a copy of your data, or ask us to delete it, from your profile.']).map(x => <li key={x}>{x}</li>)}</ul>
-        <p className="mt-3 text-xs text-ink-variant"><Tx>{"Draft wording. DBH should approve the final text before launch."}</Tx></p>
+        <p className="mt-3 text-sm text-ink-variant"><Tx>{"Draft wording. DBH should approve the final text before launch."}</Tx></p>
       </Modal>
-      <div className="mt-5 border-t border-outline-variant pt-4 text-xs font-bold">Already registered? <Link href="/signin" className="hover:underline"><Tx>{"Sign in"}</Tx></Link></div>
+      <div className="mt-5 border-t border-outline-variant pt-4 text-sm font-bold">Already registered? <Link href="/signin" className="hover:underline"><Tx>{"Sign in"}</Tx></Link></div>
     </div>
   );
 }

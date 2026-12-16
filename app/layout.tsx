@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from 'next';
-import { JetBrains_Mono, Noto_Sans_Ethiopic } from 'next/font/google';
+import { Figtree, Noto_Sans_Ethiopic } from 'next/font/google';
 import './globals.css';
 import { Providers } from '@/lib/providers';
 
-const mono = JetBrains_Mono({ subsets: ['latin'], variable: '--font-mono-face' });
+const sans = Figtree({ subsets: ['latin'], variable: '--font-sans-face' });
 const ethiopic = Noto_Sans_Ethiopic({ subsets: ['ethiopic'], variable: '--font-ethiopic' });
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export const viewport: Viewport = { width: 'device-width', initialScale: 1, them
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${mono.variable} ${ethiopic.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${sans.variable} ${ethiopic.variable}`} suppressHydrationWarning>
       <head><script dangerouslySetInnerHTML={{ __html: "try{if(localStorage.getItem('dbh-hub-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}" }} /></head>
       <body><Providers>{children}</Providers></body>
     </html>

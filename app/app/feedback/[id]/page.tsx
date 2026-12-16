@@ -9,7 +9,7 @@ import { Badge, Banner, Button, Card, Checkbox, Field, LinkButton, NotFound, Pag
 function Scale({ value, onChange, label, from = 1, to = 5 }: { value: number | null; onChange: (n: number) => void; label: string; from?: number; to?: number }) {
   return (
     <div role="radiogroup" aria-label={label} className="flex flex-wrap gap-1.5">
-      {Array.from({ length: to - from + 1 }, (_, i) => i + from).map(n => <button key={n} type="button" role="radio" aria-checked={value === n} onClick={() => onChange(n)} className={cn('num size-10 rounded-lg border text-xs font-bold', value === n ? 'border-primary bg-primary text-on-primary' : 'border-ink hover:bg-surface-low')}>{n}</button>)}
+      {Array.from({ length: to - from + 1 }, (_, i) => i + from).map(n => <button key={n} type="button" role="radio" aria-checked={value === n} onClick={() => onChange(n)} className={cn('num size-10 rounded-lg border text-sm font-bold', value === n ? 'border-primary bg-primary text-on-primary' : 'border-ink hover:bg-surface-low')}>{n}</button>)}
     </div>
   );
 }

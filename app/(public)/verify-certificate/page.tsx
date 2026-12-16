@@ -28,13 +28,13 @@ export default function VerifyCert() {
       </form>
       <div className="mt-6" aria-live="polite">
         {res === 'valid' && cert && user && tr && (
-          <Card className="border-success/40"><div className="flex items-center gap-3 border-b border-outline-variant pb-4"><span className="inline-flex size-12 items-center justify-center rounded-full bg-success-container text-success"><BadgeCheck className="size-7" /></span><div><p className="text-lg font-extrabold text-success"><Tx>{"Valid certificate"}</Tx></p><p className="text-[13px] text-ink-variant"><Tx>{"Issued by DBH Training and Research Development PLC"}</Tx></p></div></div>
+          <Card className="border-success/40"><div className="flex items-center gap-3 border-b border-outline-variant pb-4"><span className="inline-flex size-12 items-center justify-center rounded-full bg-success-container text-success"><BadgeCheck className="size-7" /></span><div><p className="text-lg font-extrabold text-success"><Tx>{"Valid certificate"}</Tx></p><p className="text-[15px] text-ink-variant"><Tx>{"Issued by DBH Training and Research Development PLC"}</Tx></p></div></div>
             <dl className="mt-1"><KV label="Awarded to">{user.name}</KV><KV label="Training">{tr.title}</KV><KV label="Training dates">{fdate(tr.startDate)} – {fdate(tr.endDate)}</KV><KV label="Issued on">{fdate(cert.issuedAt)}</KV><KV label="Code" mono>{cert.code}</KV></dl></Card>
         )}
         {res === 'revoked' && <Banner tone="bad" title="This certificate was revoked">It is no longer valid. Contact DBH if you believe this is a mistake.</Banner>}
         {res === 'none' && <Banner tone="bad" title="We could not find this code">Check for typing errors (0 and O, 1 and I look alike). If the code is correct, the certificate may not be genuine.</Banner>}
       </div>
-      <p className="mt-10 text-center text-[13px] text-ink-variant"><Tx>{"We show only the name, training and dates. No contact details are ever shown."}</Tx></p>
+      <p className="mt-10 text-center text-[15px] text-ink-variant"><Tx>{"We show only the name, training and dates. No contact details are ever shown."}</Tx></p>
     </SplitPage>
   );
 }

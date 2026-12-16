@@ -45,7 +45,7 @@ export default function AdminCertificates() {
           <li key={u.id} className="grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 border-b border-outline-variant px-1 py-2.5 last:border-0 md:grid-cols-[2fr_1.4fr_1.4fr_1fr_auto] md:px-3">
             <div className="flex min-w-0 items-center gap-2">{!cert || cert.status === 'revoked' ? <Checkbox checked={sel.includes(u.id)} onChange={v => setSel(v ? [...sel, u.id] : sel.filter(x => x !== u.id))} label={<span className="sr-only">Select {u.name}</span>} /> : null}<p className="truncate font-bold">{u.name}</p></div>
             <p className="num col-start-1 truncate text-ink-variant md:col-start-auto">{cert?.code ?? '—'}</p>
-            <p className="num col-start-1 text-[11px] text-ink-variant md:col-start-auto">Attendance {c.attendancePct}% · Score {c.score === null ? '—' : c.score + '%'}</p>
+            <p className="num col-start-1 text-[13px] text-ink-variant md:col-start-auto">Attendance {c.attendancePct}% · Score {c.score === null ? '—' : c.score + '%'}</p>
             <div className="col-start-1 md:col-start-auto">{cert ? <Badge tone={cert.status === 'valid' ? 'ok' : 'bad'}>{cert.status === 'valid' ? 'Issued' : 'Revoked'}</Badge> : c.eligible ? <Badge tone="ok">Eligible</Badge> : <Badge tone="warn">Not eligible</Badge>}</div>
             <div className="col-start-2 row-start-1 flex w-16 justify-end md:col-start-auto md:row-start-auto">
               <button aria-label={`Preview certificate for ${u.name}`} onClick={() => setPrev(u.id)} className="size-8 rounded-md hover:bg-surface-low inline-flex items-center justify-center"><Eye className="size-3.5" /></button>

@@ -38,7 +38,7 @@ export default function Profile() {
               <Field label="Organization"><Input value={f.employer} onChange={e => set('employer', e.target.value)} /></Field>
             </div>
             <details>
-              <summary className="cursor-pointer text-xs font-bold">More details</summary>
+              <summary className="cursor-pointer text-sm font-bold">More details</summary>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 <Field label="Gender"><Select value={f.gender} onChange={e => set('gender', e.target.value)}><option value="">Prefer not to say</option><option>Female</option><option>Male</option></Select></Field>
                 <Field label="Date of birth"><Input type="date" value={f.birthDate} onChange={e => set('birthDate', e.target.value)} /></Field>

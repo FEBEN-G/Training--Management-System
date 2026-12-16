@@ -21,12 +21,12 @@ export default function Audit() {
       <div className="mt-4">
         <ResponsiveTable rows={p.slice} empty={<Card><Empty title="Nothing found" /></Card>}
           cols={[
-            { key: 'a', label: 'Event', render: a => <div><p className="font-bold">{event(a.action)}</p>{a.detail && <p className="text-[11px] text-ink-variant">{a.detail}</p>}</div> },
+            { key: 'a', label: 'Event', render: a => <div><p className="font-bold">{event(a.action)}</p>{a.detail && <p className="text-[13px] text-ink-variant">{a.detail}</p>}</div> },
             { key: 'who', label: 'Actor', render: a => <span className="text-ink-variant">{a.actor}</span> },
             { key: 'tg', label: 'Record', render: a => <span className="text-ink-variant">{a.target}</span> },
             { key: 't', label: 'Time', render: a => <span className="num whitespace-nowrap text-ink-variant">{fdate(a.time)} · {ftime(a.time)}</span> },
           ]}
-          card={a => <div><p className="font-bold">{event(a.action)}</p><p className="mt-1 text-ink-variant">{a.target}</p>{a.detail && <p className="text-ink-variant">{a.detail}</p>}<p className="num mt-1 text-[11px] text-ink-variant">{a.actor} · {fdate(a.time)} · {ftime(a.time)}</p></div>} />
+          card={a => <div><p className="font-bold">{event(a.action)}</p><p className="mt-1 text-ink-variant">{a.target}</p>{a.detail && <p className="text-ink-variant">{a.detail}</p>}<p className="num mt-1 text-[13px] text-ink-variant">{a.actor} · {fdate(a.time)} · {ftime(a.time)}</p></div>} />
         <Button size="lg" className="mt-4" onClick={() => downloadCsv('audit-log.csv', [['Time', 'Actor', 'Action', 'Record', 'Detail'], ...rows.map(a => [a.time, a.actor, a.action, a.target, a.detail ?? ''])])}>Export history</Button>
         <Pager {...p} />
       </div>

@@ -26,7 +26,7 @@ export default function PublicTraining() {
     <div className="pb-20">
       <div className="mx-auto max-w-[1376px] px-4 md:px-8">
         <Cover t={t} className="mt-5 h-44 w-full rounded-2xl md:h-64" iconSize="size-16" />
-        <p className="pt-5 text-xs font-bold text-primary">{cat}</p>
+        <p className="pt-5 text-sm font-bold text-primary">{cat}</p>
         <section className="grid items-center gap-6 border-b border-outline-variant py-6 lg:grid-cols-[minmax(0,1fr)_344px] lg:py-8">
           <div className="min-w-0">
             <p className="eyebrow flex items-center gap-2"><span className={`size-1.5 rounded-full ${reason ? 'bg-warning' : 'bg-success'}`} />{reason ? 'Registration closed' : 'Registration open'}{t.visibility === 'link' ? ' · Invite only' : ''}</p>
@@ -37,7 +37,7 @@ export default function PublicTraining() {
             <p className="eyebrow"><Tx>{"Course details"}</Tx></p>
             <dl className="mt-1"><KV label="Dates">{fdate(t.startDate)} – {fdate(t.endDate)}</KV><KV label="Format">{t.mode} · {t.venue}</KV><KV label="Fee" mono>{etb(t.fee)} per person</KV><KV label="Seats">{left} available of {t.capacity}</KV><KV label="Register by">{fdate(t.deadline)}</KV></dl>
             {reason ? <div className="mt-3"><Banner tone="warn">{reason}</Banner></div> : <Button size="lg" className="mt-3" onClick={register}>Register →</Button>}
-            {!me && !reason && <p className="mt-2 text-[11px] text-ink-variant"><Tx>{"You will sign in or create an account first."}</Tx></p>}
+            {!me && !reason && <p className="mt-2 text-[13px] text-ink-variant"><Tx>{"You will sign in or create an account first."}</Tx></p>}
           </Card>
         </section>
 
@@ -57,7 +57,7 @@ export default function PublicTraining() {
 
       <div className="fixed inset-x-0 bottom-0 z-30 border-t border-outline-variant bg-surface px-4 py-3 pb-safe">
         <div className="mx-auto flex max-w-[1312px] items-center justify-between gap-3">
-          <p className="num min-w-0 text-[13px] font-bold">{etb(t.fee)} <span className="text-ink-variant">per person</span></p>
+          <p className="num min-w-0 text-[15px] font-bold">{etb(t.fee)} <span className="text-ink-variant">per person</span></p>
           <Button size="lg" disabled={!!reason} onClick={register}>{reason ? 'Closed' : 'Register →'}</Button>
         </div>
       </div>

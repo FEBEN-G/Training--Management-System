@@ -39,8 +39,8 @@ export default function Certificates() {
           <div className="grid gap-4 md:grid-cols-2">{inprog.map(r => { const tr = data.trainings.find(x => x.id === r.trainingId)!; const c = completionOf(data, tr.id, me!.id); const upcoming = new Date(tr.startDate) > new Date('2026-12-16'); return (
             <Card key={r.id}><h3 className="font-extrabold">{tr.title}</h3>
               {upcoming ? <p className="mt-2 text-ink-variant">Starts {fdate(tr.startDate)}. Attendance and results will show here.</p> : <>
-                <div className="mt-3 space-y-3"><div><div className="mb-1 flex justify-between text-[13px]"><span><Tx>{"Attendance"}</Tx></span><span className="num font-semibold">{c.attendancePct}% <span className="text-ink-variant">of {tr.completion.minAttendance}% needed</span></span></div><Progress value={c.attendancePct} tone={c.attendancePct >= tr.completion.minAttendance ? 'ok' : 'warn'} label="Attendance" /></div>
-                  <div className="flex justify-between text-[13px]"><span><Tx>{"Results"}</Tx></span><span className="num font-semibold">{c.score === null ? 'Not graded yet' : `${c.score}%`}</span></div></div>
+                <div className="mt-3 space-y-3"><div><div className="mb-1 flex justify-between text-[15px]"><span><Tx>{"Attendance"}</Tx></span><span className="num font-semibold">{c.attendancePct}% <span className="text-ink-variant">of {tr.completion.minAttendance}% needed</span></span></div><Progress value={c.attendancePct} tone={c.attendancePct >= tr.completion.minAttendance ? 'ok' : 'warn'} label="Attendance" /></div>
+                  <div className="flex justify-between text-[15px]"><span><Tx>{"Results"}</Tx></span><span className="num font-semibold">{c.score === null ? 'Not graded yet' : `${c.score}%`}</span></div></div>
                 {tr.completion.requireSurvey && !c.survey && <div className="mt-3"><Banner tone="info" action={<LinkButton href={`/app/feedback/${tr.id}`} size="sm" variant="secondary">Give feedback</LinkButton>}>The survey is required for your certificate.</Banner></div>}</>}
             </Card>); })}</div></section>)}
     </div>

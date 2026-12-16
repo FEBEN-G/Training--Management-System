@@ -53,10 +53,10 @@ export function BannerUpload({ value, onChange }: { value?: string; onChange: (v
         <button type="button" onClick={choose} disabled={busy} className={cn('flex aspect-[16/9] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 text-center transition-colors sm:aspect-[16/6]', over ? 'border-primary bg-primary-container' : 'border-brand/50 bg-surface-low hover:bg-primary-container')}>
           <span className="inline-flex size-12 items-center justify-center rounded-full bg-primary text-on-primary"><ImagePlus aria-hidden className="size-6" /></span>
           <span className="text-sm font-bold text-primary">{busy ? 'Preparing picture…' : 'Upload banner'}</span>
-          <span className="text-[11px] text-ink-variant">Drag a picture here or click to choose. JPG, PNG or WebP, up to {MAX_MB} MB. A wide picture (1600 × 600) fits best.</span>
+          <span className="text-[13px] text-ink-variant">Drag a picture here or click to choose. JPG, PNG or WebP, up to {MAX_MB} MB. A wide picture (1600 × 600) fits best.</span>
         </button>
       )}
-      {error && <p role="alert" className="mt-2 text-xs font-bold text-error">{error}</p>}
+      {error && <p role="alert" className="mt-2 text-sm font-bold text-error">{error}</p>}
     </div>
   );
 }

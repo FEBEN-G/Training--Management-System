@@ -28,7 +28,7 @@ export default function MyRegistrations() {
                     <div className="flex items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-3"><StatusBadge status={r.status} />{r.type === 'group' && <span className="eyebrow">Group · {r.participants.length}</span>}</div>
-                        <p className="mt-3 text-[13px] font-bold">{tr.title}</p>
+                        <p className="mt-3 text-[15px] font-bold">{tr.title}</p>
                         <p className="num mt-0.5 text-ink-variant">{fdate(tr.startDate)} · {etb(r.amountPaid)} · sent {fdate(r.submittedAt)}</p>
                       </div>
                       <Link href={`/app/registrations/${r.id}`} aria-label={`Open registration for ${tr.title}`} className="shrink-0 px-2 text-base font-bold">→</Link>

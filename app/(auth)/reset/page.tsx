@@ -12,7 +12,7 @@ export default function Reset() {
     <div>
       <h1 className="text-[28px] leading-9 md:text-[34px] md:leading-11 font-bold"><Tx>{"Password updated."}</Tx></h1>
       <p className="mt-2 text-ink-variant"><Tx>{"You can now sign in with your new password."}</Tx></p>
-      <Link href="/signin" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-[13px] font-bold text-on-primary"><Tx>{"Sign in →"}</Tx></Link>
+      <Link href="/signin" className="mt-5 inline-flex h-11 items-center justify-center rounded-lg bg-primary px-4 text-[15px] font-bold text-on-primary"><Tx>{"Sign in →"}</Tx></Link>
     </div>
   );
   return (
@@ -26,7 +26,7 @@ export default function Reset() {
         <Field label="Confirm new password" htmlFor="pw2"><Input id="pw2" type="password" autoComplete="new-password" value={pw2} onChange={e => setPw2(e.target.value)} /></Field>
         <Button type="submit" size="lg">Update password →</Button>
       </form>
-      <div className="mt-5 border-t border-outline-variant pt-4 text-xs font-bold"><Link href="/forgot" className="hover:underline"><Tx>{"Request a new link"}</Tx></Link></div>
+      <div className="mt-5 border-t border-outline-variant pt-4 text-sm font-bold"><Link href="/forgot" className="hover:underline"><Tx>{"Request a new link"}</Tx></Link></div>
     </div>
   );
 }
